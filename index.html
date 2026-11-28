@@ -1510,16 +1510,16 @@ html, body {
 /* ======================================== */
 /* ✅ MODO HORIZONTAL (LANDSCAPE) 📱➡️      */
 /* ======================================== */
-@media screen and (orientation: landscape) {
+@media screen and (orientation: landscape) and (max-width: 899px) {
     
     .idioma-flotante-izq {
-        top: 470px !important;
-        left: 35px !important;
+        top: 465px !important;
+        left: calc(50% - 175px) !important;
     }
     
     .musica-flotante-der {
-        top: 470px !important;
-        right: 35px !important;
+        top: 465px !important;
+        right: calc(50% - 175px) !important;
     }
     
     /* Avatar más pequeño en horizontal */
@@ -1719,12 +1719,12 @@ html, body {
 /* === 📱 CORRECCIÓN: BOTONES FLOTANTES EN MÓVIL HORIZONTAL  === */
 @media screen and (orientation: landscape) and (max-width: 899px) {
     .idioma-flotante-izq {
-        top: 470px !important; /* Lo bajamos para que quede centrado en la portada */
+        top: 465px !important; /* Lo bajamos para que quede centrado en la portada */
         left: calc(50% - 175px) !important;
     }
     
     .musica-flotante-der {
-        top: 470px !important; /* Lo bajamos para que quede centrado en la portada */
+        top: 465px !important; /* Lo bajamos para que quede centrado en la portada */
         right: calc(50% - 175px) !important;
     }
 }
