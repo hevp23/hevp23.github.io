@@ -2286,6 +2286,20 @@ footer.rectangulo-frase {
   font-size: 15px;
   min-width: 120px;
   }
+  /* === IGUALAR ALTURA DE BUSCADOR Y BILLY AI SOLO EN PC 💻 === */
+@media (min-width: 900px) {
+  #fila-buscador-billy #buscadorTreeLinks {
+    height: 47px !important;
+    min-height: 47px !important;
+    font-size: 17px !important;
+  }
+
+  #boton-billy-ai {
+    height: 47px !important;
+    min-height: 47px !important;
+    font-size: 17px !important;
+  }
+}
 /* --- Borde naranja 2px en las burbujas de mensajes de Billy (excluyendo bienvenida) --- */
 #conversacion-billy p:not(.bienvenida-billy),
 .sugerencia-billy {
