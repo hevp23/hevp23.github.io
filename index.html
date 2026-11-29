@@ -865,6 +865,18 @@ picture {
     /* Botones de música grandes en PC */
   .musica-boton-ctrl { width: 32px; height: 32px; font-size: 14px; }
 }
+
+/* === SUBIR AVATAR MITAD PORTADA / MITAD FONDO AZUL SOLO EN PC 💻 === */
+@media (min-width: 900px) {
+  .avatar,
+  .foto-perfil,
+  img[alt*="Héctor"],
+  img[src*="gravatar"] {
+    margin-top: -135px !important; /* ⬆️ Sube el avatar para dejarlo 50% arriba y 50% abajo */
+    position: relative !important;
+    z-index: 10 !important;
+  }
+}
         /* --- BLOQUEO DE ZOOM: desactiva pellizco y doble toque en todos los navegadores --- */
 html, body {
   touch-action: pan-x pan-y !important;
