@@ -2725,6 +2725,21 @@ footer.rectangulo-frase {
     margin-top: 15px !important;
   }
 }
+
+/* === REDUCIR MINI RELOJ SOLO EN MODO ESCRITORIO DE TELÉFONOS === */
+@media (min-width: 900px) and (pointer: coarse) {
+  .mini-reloj-agujas {
+    width: 21px !important;
+    height: 21px !important;
+    min-width: 21px !important;
+    min-height: 21px !important;
+  }
+  .mini-reloj-agujas .aguja.hora { width: 2px !important; height: 5px !important; margin-left: -1px !important; }
+  .mini-reloj-agujas .aguja.minuto { width: 1.5px !important; height: 6.5px !important; margin-left: -0.75px !important; }
+  .mini-reloj-agujas .aguja.segundo { width: 1px !important; height: 7.5px !important; margin-left: -0.5px !important; }
+  .mini-reloj-agujas .centro { width: 3px !important; height: 3px !important; }
+}
+
     </style>
 
 <style>
