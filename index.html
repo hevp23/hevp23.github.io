@@ -2767,7 +2767,7 @@ footer.rectangulo-frase {
 #fila-buscador-billy #buscadorTreeLinks,
 #buscadorTreeLinks {
   padding-left: 14px !important;
-  padding-right: 64px !important; /* 🧱 Muro exacto antes de la × y la lupa */
+  padding-right: 68px !important; /* 🧱 Muro exacto antes del ❌ y la lupa */
   box-sizing: border-box !important;
   overflow-x: auto !important;
   white-space: nowrap !important;
@@ -2791,11 +2791,9 @@ footer.rectangulo-frase {
   transform: translateY(-50%) !important;
   background: transparent !important;
   border: none !important;
-  color: #FF4200 !important;
-  font-size: 20px !important;
-  font-weight: bold !important;
+  font-size: 14px !important;
   line-height: 1 !important;
-  padding: 2px 4px !important;
+  padding: 2px 3px !important;
   cursor: pointer !important;
   display: none;
   z-index: 6 !important;
@@ -2917,7 +2915,7 @@ footer.rectangulo-frase {
   placeholder="Busca un enlace"
   autocomplete="off"
   style="width: 100%; height: 42px; padding: 7px 12px; border-radius: 50px; border: 2px solid #00FF16; background-color: #FFE000; color: #FF4200; font-size: 16px; font-weight: bold; outline: none; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0,0,0,0.25);">
-<button type="button" id="limpiar-buscador-x" aria-label="Borrar búsqueda" onclick="const inp = document.getElementById('buscadorTreeLinks'); inp.value = ''; inp.dispatchEvent(new Event('input')); inp.focus();">×</button>
+<button type="button" id="limpiar-buscador-x" aria-label="Borrar búsqueda" onclick="const inp = document.getElementById('buscadorTreeLinks'); inp.value = ''; inp.dispatchEvent(new Event('input')); inp.focus();">❌</button>
 <img src="lupa.png" alt="Buscar" class="lupa-buscador-pill" draggable="false" oncontextmenu="return false;">
 
 </span>
