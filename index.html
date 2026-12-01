@@ -2628,61 +2628,68 @@ footer.rectangulo-frase {
   }
 }
 
-/* === MINI RELOJ ANALÓGICO EN LUGAR DE 🕰 (TODAS LAS VISTAS) === */
+/* === MINI RELOJ ANALÓGICO EN LUGAR DE 🕰 (REFORZADO PARA MÓVIL NORMAL) === */
 .mini-reloj-agujas {
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  border: 2px solid #FFE000;
-  border-radius: 50%;
-  background: #00FF16;
-  position: relative;
-  vertical-align: middle;
-  margin-right: 6px;
-  flex-shrink: 0;
-  box-sizing: border-box;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  border: 2px solid #FFE000 !important;
+  border-radius: 50% !important;
+  background: #00FF16 !important;
+  position: relative !important;
+  vertical-align: middle !important;
+  margin-right: 6px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
 }
 
 .mini-reloj-agujas .aguja {
-  position: absolute;
-  bottom: 50%;
-  left: 50%;
-  transform-origin: bottom center;
-  border-radius: 4px;
-  background: #FF4200;
+  display: block !important;
+  position: absolute !important;
+  bottom: 50% !important;
+  left: 50% !important;
+  transform-origin: bottom center !important;
+  border-radius: 4px !important;
+  background: #FF4200 !important;
 }
 
 .mini-reloj-agujas .aguja.hora {
-  width: 2px;
-  height: 5px;
-  margin-left: -1px;
-  z-index: 4;
+  width: 2px !important;
+  height: 5px !important;
+  margin-left: -1px !important;
+  z-index: 4 !important;
 }
 
 .mini-reloj-agujas .aguja.minuto {
-  width: 1.5px;
-  height: 7.5px;
-  margin-left: -0.75px;
-  z-index: 5;
+  width: 1.5px !important;
+  height: 7.5px !important;
+  margin-left: -0.75px !important;
+  z-index: 5 !important;
 }
 
 .mini-reloj-agujas .aguja.segundo {
-  width: 1px;
-  height: 8.5px;
-  margin-left: -0.5px;
-  z-index: 6;
+  width: 1px !important;
+  height: 8.5px !important;
+  margin-left: -0.5px !important;
+  z-index: 6 !important;
 }
 
 .mini-reloj-agujas .centro {
-  width: 3px;
-  height: 3px;
-  background: #FFD700;
-  border-radius: 50%;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
+  display: block !important;
+  width: 3px !important;
+  height: 3px !important;
+  background: #FFD700 !important;
+  border-radius: 50% !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 10 !important;
 }
 
 /* Ajuste para móvil horizontal sin modo escritorio */
