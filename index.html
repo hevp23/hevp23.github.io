@@ -2242,6 +2242,18 @@ footer.rectangulo-frase {
   border: 2px solid #FFE000 !important;
 }
 
+/* === QUE SE LEA "BUSCA UN ENLACE" COMPLETO EN EL BUSCADOR === */
+#buscadorTreeLinks:placeholder-shown {
+  padding-left: 11px !important;
+  padding-right: 40px !important; /* Solo deja espacio para la lupa mientras está vacío */
+}
+
+@media (max-width: 900px) {
+  #buscadorTreeLinks::placeholder {
+    font-size: 13.5px !important; /* Texto guía un poquito más compacto en móvil */
+  }
+}
+
 @media(max-width:360px) {
   #fila-buscador-billy {
     gap: 7px;
