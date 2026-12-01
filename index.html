@@ -4595,12 +4595,11 @@ document.addEventListener('touchstart', function(event) {
   if (inputBuscador && cajaResultados) {
     let idiomaActual = 'es';
 
-    function detectarIdioma() {
+        function detectarIdioma() {
       const btnIdioma = document.body.innerText || '';
       idiomaActual = (btnIdioma.includes('Social Networks') || btnIdioma.includes('Community')) ? 'en' : 'es';
       if (document.activeElement !== inputBuscador) {
-            if (buscadorInput) {
-      buscadorInput.placeholder = idiomaActual === 'en' ? 'Search' : 'Buscar';
+        inputBuscador.placeholder = idiomaActual === 'en' ? 'Search' : 'Buscar';
       }
     }
 
