@@ -2628,21 +2628,27 @@ footer.rectangulo-frase {
   }
 }
 
-/* === MINI RELOJ ANALÓGICO EN LUGAR DE 🕰 (REFORZADO PARA MÓVIL NORMAL) === */
+/* === MINI RELOJ ANALÓGICO + AJUSTE DE ESPACIO EN MÓVIL NORMAL === */
+#reloj-actual {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+}
+
 .mini-reloj-agujas {
   display: inline-block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  width: 24px !important;
-  height: 24px !important;
-  min-width: 24px !important;
-  min-height: 24px !important;
+  width: 22px !important;
+  height: 22px !important;
+  min-width: 22px !important;
+  min-height: 22px !important;
   border: 2px solid #FFE000 !important;
   border-radius: 50% !important;
   background: #00FF16 !important;
   position: relative !important;
-  vertical-align: middle !important;
-  margin-right: 6px !important;
   flex-shrink: 0 !important;
   box-sizing: border-box !important;
   overflow: visible !important;
@@ -2658,26 +2664,9 @@ footer.rectangulo-frase {
   background: #FF4200 !important;
 }
 
-.mini-reloj-agujas .aguja.hora {
-  width: 2px !important;
-  height: 5px !important;
-  margin-left: -1px !important;
-  z-index: 4 !important;
-}
-
-.mini-reloj-agujas .aguja.minuto {
-  width: 1.5px !important;
-  height: 7.5px !important;
-  margin-left: -0.75px !important;
-  z-index: 5 !important;
-}
-
-.mini-reloj-agujas .aguja.segundo {
-  width: 1px !important;
-  height: 8.5px !important;
-  margin-left: -0.5px !important;
-  z-index: 6 !important;
-}
+.mini-reloj-agujas .aguja.hora { width: 2px !important; height: 5px !important; margin-left: -1px !important; z-index: 4 !important; }
+.mini-reloj-agujas .aguja.minuto { width: 1.5px !important; height: 7px !important; margin-left: -0.75px !important; z-index: 5 !important; }
+.mini-reloj-agujas .aguja.segundo { width: 1px !important; height: 8px !important; margin-left: -0.5px !important; z-index: 6 !important; }
 
 .mini-reloj-agujas .centro {
   display: block !important;
@@ -2692,30 +2681,41 @@ footer.rectangulo-frase {
   z-index: 10 !important;
 }
 
-/* Ajuste para móvil horizontal sin modo escritorio */
-@media screen and (orientation: landscape) and (max-width: 899px) {
-  .mini-reloj-agujas {
-    width: 20px;
-    height: 20px;
-    margin-right: 4px;
+/* Ajuste exclusivo para móvil normal (vertical) para que quepan reloj + 7 segmentos */
+@media (max-width: 899px) {
+  #reloj-actual {
+    font-size: 1.32rem !important;
   }
-  .mini-reloj-agujas .aguja.hora { height: 4px; }
-  .mini-reloj-agujas .aguja.minuto { height: 6px; }
-  .mini-reloj-agujas .aguja.segundo { height: 7px; }
 }
 
-/* Ajuste para PC, Laptops y Modo Escritorio (vertical y horizontal) */
+/* Ajuste exclusivo para móvil normal (horizontal) */
+@media screen and (orientation: landscape) and (max-width: 899px) {
+  #reloj-actual {
+    font-size: 1.15rem !important;
+  }
+  .mini-reloj-agujas {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+  }
+  .mini-reloj-agujas .aguja.hora { height: 4px !important; }
+  .mini-reloj-agujas .aguja.minuto { height: 5.5px !important; }
+  .mini-reloj-agujas .aguja.segundo { height: 6.5px !important; }
+}
+
+/* PC, Laptops y Modo Escritorio mantienen su tamaño grande intacto */
 @media (min-width: 900px) {
   .mini-reloj-agujas {
-    width: 28px;
-    height: 28px;
-    border-width: 2px;
-    margin-right: 7px;
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
   }
-  .mini-reloj-agujas .aguja.hora { width: 2.5px; height: 6.5px; margin-left: -1.25px; }
-  .mini-reloj-agujas .aguja.minuto { width: 2px; height: 9px; margin-left: -1px; }
-  .mini-reloj-agujas .aguja.segundo { width: 1px; height: 10px; margin-left: -0.5px; }
-  .mini-reloj-agujas .centro { width: 4px; height: 4px; }
+  .mini-reloj-agujas .aguja.hora { width: 2.5px !important; height: 6.5px !important; margin-left: -1.25px !important; }
+  .mini-reloj-agujas .aguja.minuto { width: 2px !important; height: 9px !important; margin-left: -1px !important; }
+  .mini-reloj-agujas .aguja.segundo { width: 1px !important; height: 10px !important; margin-left: -0.5px !important; }
+  .mini-reloj-agujas .centro { width: 4px !important; height: 4px !important; }
 }
 
     </style>
