@@ -2229,6 +2229,19 @@ footer.rectangulo-frase {
   flex-shrink: 0;
   min-width: 110px;
 }
+        
+/* === BORDES CRUZADOS EN EL CHAT DE BILLY AI === */
+/* Mensajes o botones con fondo amarillo (#FFE000) -> borde verde (#00FF16) */
+#conversacion-billy .sugerencia-billy,
+#conversacion-billy p:not(.bienvenida-billy).msg-usuario-billy {
+  border: 2px solid #00FF16 !important;
+}
+
+/* Mensajes con fondo verde (#00FF16) -> borde amarillo (#FFE000) */
+#conversacion-billy p:not(.bienvenida-billy).msg-bot-billy {
+  border: 2px solid #FFE000 !important;
+}
+
 @media(max-width:360px) {
   #fila-buscador-billy {
     gap: 7px;
@@ -4691,9 +4704,10 @@ function agregarMensaje(texto, tipo) {
     'padding:10px 12px;margin:10px 0;' +
     'border-radius:13px;line-height:1.45;' +
     'overflow-wrap:anywhere;' +
-    (tipo === 'usuario'
+        (tipo === 'usuario'
       ? 'background:#FFE000;color:#FF4200;margin-left:22px;border:2px solid #00FF16;'
-      : 'background:#00FF16;color:#FF4200;margin-right:22px;border:2px solid #FF4200;');
+      : 'background:#00FF16;color:#FF4200;margin-right:22px;border:2px solid #FFE000;');
+  mensaje.classList.add(tipo === 'usuario' ? 'msg-usuario-billy' : 'msg-bot-billy');
 
   conversacion.appendChild(mensaje);
 
