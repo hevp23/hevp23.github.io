@@ -2763,6 +2763,60 @@ footer.rectangulo-frase {
   display: none !important;
 }
 
+/* === BUSCADOR CON TEXTO DESLIZABLE + × + IMAGEN LUPA (|ook Messenger × |Imagen||) === */
+#fila-buscador-billy #buscadorTreeLinks,
+#buscadorTreeLinks {
+  padding-left: 14px !important;
+  padding-right: 64px !important; /* 🧱 Muro exacto antes de la × y la lupa */
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+  white-space: nowrap !important;
+}
+
+/* Ocultar la × nativa del navegador para usar la nuestra en su posición exacta */
+#buscadorTreeLinks::-webkit-search-cancel-button,
+#buscadorTreeLinks::-webkit-search-decoration,
+#buscadorTreeLinks::-webkit-search-results-button,
+#buscadorTreeLinks::-webkit-search-results-decoration {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: none !important;
+}
+
+/* Botón × personalizado ubicado entre el texto y la lupa */
+#limpiar-buscador-x {
+  position: absolute !important;
+  right: 42px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  color: #FF4200 !important;
+  font-size: 20px !important;
+  font-weight: bold !important;
+  line-height: 1 !important;
+  padding: 2px 4px !important;
+  cursor: pointer !important;
+  display: none;
+  z-index: 6 !important;
+}
+
+/* Mostrar la × automáticamente solo cuando hay texto escrito en el buscador */
+#buscadorTreeLinks:not(:placeholder-shown) + #limpiar-buscador-x {
+  display: block !important;
+}
+
+/* Ajuste de espacio en PC y Modo Escritorio (900px o más) */
+@media (min-width: 900px) {
+  #fila-buscador-billy #buscadorTreeLinks,
+  #buscadorTreeLinks {
+    padding-right: 68px !important;
+  }
+  #limpiar-buscador-x {
+    right: 46px !important;
+  }
+}
+
     </style>
 
 <style>
@@ -2863,8 +2917,9 @@ footer.rectangulo-frase {
   placeholder="Busca un enlace"
   autocomplete="off"
   style="width: 100%; height: 42px; padding: 7px 12px; border-radius: 50px; border: 2px solid #00FF16; background-color: #FFE000; color: #FF4200; font-size: 16px; font-weight: bold; outline: none; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0,0,0,0.25);">
-<img src="lupa.png" alt="Buscar" class="lupa-buscador-pill" aria-hidden="true" draggable="false" oncontextmenu="return false;">
-  
+<button type="button" id="limpiar-buscador-x" aria-label="Borrar búsqueda" onclick="const inp = document.getElementById('buscadorTreeLinks'); inp.value = ''; inp.dispatchEvent(new Event('input')); inp.focus();">×</button>
+<img src="lupa.png" alt="Buscar" class="lupa-buscador-pill" draggable="false" oncontextmenu="return false;">
+
 </span>
 
     <div id="listaResultados"
