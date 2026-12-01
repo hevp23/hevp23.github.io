@@ -2628,6 +2628,89 @@ footer.rectangulo-frase {
   }
 }
 
+/* === MINI RELOJ ANALÓGICO EN LUGAR DE 🕰 (TODAS LAS VISTAS) === */
+.mini-reloj-agujas {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #FFE000;
+  border-radius: 50%;
+  background: #00FF16;
+  position: relative;
+  vertical-align: middle;
+  margin-right: 6px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.mini-reloj-agujas .aguja {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: bottom center;
+  border-radius: 4px;
+  background: #FF4200;
+}
+
+.mini-reloj-agujas .aguja.hora {
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  z-index: 4;
+}
+
+.mini-reloj-agujas .aguja.minuto {
+  width: 1.5px;
+  height: 7.5px;
+  margin-left: -0.75px;
+  z-index: 5;
+}
+
+.mini-reloj-agujas .aguja.segundo {
+  width: 1px;
+  height: 8.5px;
+  margin-left: -0.5px;
+  z-index: 6;
+}
+
+.mini-reloj-agujas .centro {
+  width: 3px;
+  height: 3px;
+  background: #FFD700;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+/* Ajuste para móvil horizontal sin modo escritorio */
+@media screen and (orientation: landscape) and (max-width: 899px) {
+  .mini-reloj-agujas {
+    width: 20px;
+    height: 20px;
+    margin-right: 4px;
+  }
+  .mini-reloj-agujas .aguja.hora { height: 4px; }
+  .mini-reloj-agujas .aguja.minuto { height: 6px; }
+  .mini-reloj-agujas .aguja.segundo { height: 7px; }
+}
+
+/* Ajuste para PC, Laptops y Modo Escritorio (vertical y horizontal) */
+@media (min-width: 900px) {
+  .mini-reloj-agujas {
+    width: 28px;
+    height: 28px;
+    border-width: 2px;
+    margin-right: 7px;
+  }
+  .mini-reloj-agujas .aguja.hora { width: 2.5px; height: 6.5px; margin-left: -1.25px; }
+  .mini-reloj-agujas .aguja.minuto { width: 2px; height: 9px; margin-left: -1px; }
+  .mini-reloj-agujas .aguja.segundo { width: 1px; height: 10px; margin-left: -0.5px; }
+  .mini-reloj-agujas .centro { width: 4px; height: 4px; }
+}
+
     </style>
 
 <style>
@@ -2709,7 +2792,7 @@ footer.rectangulo-frase {
 
   <div class="caja-reloj-centro" style="background-color: #ff4200; padding: 1px 7px; border-radius: 12px; font-family: sans-serif; border: none;">
     <div id="fecha-actual" style="color: #00ff16; font-size: clamp(7px, 7.0vw, 0.77rem) !important; text-align: center; font-weight: bold; white-space: normal; word-wrap: break-word; line-height: 1.2; padding: 0 5px;">Cargando fecha...</div>
-    <div id="reloj-actual" style="font-size: 1.7rem; font-weight: bold; margin-top: -4px; color: #00ff16; text-align: center;"><span id="reloj-digitos" class="dseg7-classic">00:00:00</span> <span id="reloj-ampm">AM</span></div>
+    <div id="reloj-actual" style="font-size: 1.7rem; font-weight: bold; margin-top: -4px; color: #00ff16; text-align: center;"><span class="mini-reloj-agujas" aria-hidden="true"><span class="aguja hora" id="mini-aguja-hora"></span><span class="aguja minuto" id="mini-aguja-minuto"></span><span class="aguja segundo" id="mini-aguja-segundo"></span><span class="centro"></span></span><span id="reloj-digitos" class="dseg7-classic">00:00:00</span> <span id="reloj-ampm">AM</span></div>
     <div id="ubicacion-actual" style="display: none; color: #00ff16; font-size: clamp(7px, 7.0vw, 0.77rem); text-align: center; font-weight: bold; margin-top: 4px;"></div>
   </div>
 
@@ -3001,6 +3084,10 @@ footer.rectangulo-frase {
 
 </div>
 
+<!-- Frase diaria automática (cambia cada día en ES/EN) ✨ -->
+<div class="rectangulo-frase" style="margin: 25px auto 0 auto; max-width: 85%;">
+  <p id="frase-diaria-treelinks">Hoy va a pasarte algo increíble</p>
+</div>
 
 <!-- Código QR -->
 <div style="width: 100%; margin-top: 40px; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -3111,15 +3198,49 @@ footer.rectangulo-frase {
     const elementoFecha = document.getElementById('fecha-actual');
     const elementoDigitos = document.getElementById('reloj-digitos');
     const elementoAmPm = document.getElementById('reloj-ampm');
-    if(elementoFecha)elementoFecha.textContent='🗓 '+fechaTexto;
-    if(elementoDigitos)elementoDigitos.innerHTML=`🕰 ${horas}<span class="puntos-reloj">:</span>${minutos}<span class="puntos-reloj">:</span>${segundos}`;
-    if (elementoAmPm) elementoAmPm.textContent = ampm;
-  }
+        if(elementoFecha)elementoFecha.textContent='🗓 '+fechaTexto;
+    if(elementoDigitos)elementoDigitos.innerHTML=`${horas}<span class="puntos-reloj">:</span>${minutos}<span class="puntos-reloj">:</span>${segundos}`;
+    if (elementoAmPm) elementoAmPm.textContent = ampm;
+
+    // Movimiento de las agujas del mini reloj analógico
+    const hr = ahora.getHours() % 12;
+    const hrDeg = (hr * 30) + (ahora.getMinutes() / 2);
+    const minDeg = ahora.getMinutes() * 6;
+    const secDeg = ahora.getSeconds() * 6;
+    const elHora = document.getElementById('mini-aguja-hora');
+    const elMin = document.getElementById('mini-aguja-minuto');
+    const elSeg = document.getElementById('mini-aguja-segundo');
+    if (elHora) elHora.style.transform = `rotate(${hrDeg}deg)`;
+    if (elMin) elMin.style.transform = `rotate(${minDeg}deg)`;
+    if (elSeg) elSeg.style.transform = `rotate(${secDeg}deg)`;
+  }
+
   
   cargarUbicacion();   // 👈 primero carga la ubicación
   actualizarReloj();   // 👈 luego arranca el reloj
   setInterval(actualizarReloj, 1000);
-    
+
+  // 💬 FRASE DIARIA BILINGÜE (Cambia automáticamente cada día)
+  const frasesDiarias = [
+    { es: "Hoy es un buen día para empezar algo nuevo", en: "Today is a good day to start something new" },
+    { es: "Sonríe, la vida es hermosa", en: "Smile, life is beautiful" },
+    { es: "Un paso a la vez y llegarás lejos", en: "One step at a time and you will go far" },
+    { es: "Tu actitud determina tu día", en: "Your attitude determines your day" },
+    { es: "Cree en ti, puedes con todo", en: "Believe in yourself, you can do anything" },
+    { es: "Hoy va a pasarte algo increíble", en: "Something amazing is going to happen to you today" },
+    { es: "La paciencia trae grandes recompensas", en: "Patience brings great rewards" }
+  ];
+
+  function actualizarFraseDiaria() {
+    const elFrase = document.getElementById('frase-diaria-treelinks');
+    if (!elFrase) return;
+    const ahora = new Date();
+    const diaDelAno = Math.floor((ahora - new Date(ahora.getFullYear(), 0, 1)) / 86400000);
+    const fraseHoy = frasesDiarias[diaDelAno % frasesDiarias.length];
+    elFrase.textContent = (idiomaActual === 'en') ? fraseHoy.en : fraseHoy.es;
+  }
+  actualizarFraseDiaria();
+
 // 🌍 UBICACIÓN DEL VISITANTE (por IP) - CON TRADUCCIÓN ES/EN
   let datosUbicacion = null;
 
@@ -3510,7 +3631,8 @@ function pintarClima() {
     traducirPantallasInternas();
 
     // 👇 ¡AGREGA ESTA LÍNEA AQUÍ! (antes de cerrar la función)
-    cargarVersiculo(idiomaActual);
+    cargarVersiculo(idiomaActual);    actualizarFraseDiaria();
+
           
   }
 
