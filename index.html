@@ -2602,6 +2602,19 @@ footer.rectangulo-frase {
   }
 }
 
+/* === SOLO MODO ESCRITORIO + TELÉFONO PARADO (NO TOCA PC NI HORIZONTAL) === */
+@media (min-width: 900px) and (pointer: coarse) and (max-aspect-ratio: 1/1) {
+  .idioma-flotante-izq {
+    top: 385px !important;
+    left: calc(50% - 190px) !important;
+  }
+
+  .musica-flotante-der {
+    top: 385px !important;
+    right: calc(50% - 190px) !important;
+  }
+}
+
     </style>
 
 <style>
