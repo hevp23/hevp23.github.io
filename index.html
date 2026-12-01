@@ -2602,8 +2602,8 @@ footer.rectangulo-frase {
   }
 }
     
-/* === ARREGLO EXCLUSIVO PARA MODO ESCRITORIO EN TELÉFONOS (NO AFECTA PC REAL) === */
-@media (min-width: 900px) and (pointer: coarse) {
+/* === SOLO MODO ESCRITORIO + TELÉFONO PARADO/VERTICAL (NO TOCA MÓVIL NORMAL, HORIZONTAL NI PC) === */
+@media (min-width: 900px) and (pointer: coarse) and (orientation: portrait) {
   .idioma-flotante-izq {
     top: 385px !important;
     left: calc(50% - 190px) !important;
