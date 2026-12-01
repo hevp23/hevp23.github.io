@@ -2748,6 +2748,20 @@ footer.rectangulo-frase {
   .mini-reloj-agujas .aguja.segundo { width: 2px !important; height: 7.9px !important; margin-left: -0.7px !important; }
   .mini-reloj-agujas .centro { width: 3.7px !important; height: 3.7px !important; }
 }
+        
+/* === OCULTAR LA × NATIVA DEL BUSCADOR Y EVITAR QUE EL TEXTO TOQUE LA LUPA === */
+#buscadorTreeLinks {
+  padding-right: 44px !important;
+}
+
+#buscadorTreeLinks::-webkit-search-cancel-button,
+#buscadorTreeLinks::-webkit-search-decoration,
+#buscadorTreeLinks::-webkit-search-results-button,
+#buscadorTreeLinks::-webkit-search-results-decoration {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: none !important;
+}
 
     </style>
 
