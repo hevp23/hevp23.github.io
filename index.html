@@ -3374,6 +3374,11 @@ footer.rectangulo-frase {
     elFrase.textContent = (idiomaActual === 'en') ? fraseHoy.en : fraseHoy.es;
   }
   actualizarFraseDiaria();
+    
+      const inpBuscador = document.getElementById('buscadorTreeLinks');
+    if (inpBuscador) {
+      inpBuscador.placeholder = (idiomaActual === 'en') ? 'Search' : 'Buscar';
+    }
 
 // 🌍 UBICACIÓN DEL VISITANTE (por IP) - CON TRADUCCIÓN ES/EN
   let datosUbicacion = null;
