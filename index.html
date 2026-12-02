@@ -2862,33 +2862,39 @@ footer.rectangulo-frase {
   }
 }
 
-/* === BARRA INDEPENDIENTE: 2026 (IZQ) Y TREELINKS (DER) === */
-.barra-marca-independiente {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  width: 92% !important;
-  max-width: 440px !important;
-  margin: 8px auto 6px auto !important;
+.logo-web-indep {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+.texto-web-indep {
+  font-size: 1.05rem !important;
+  font-weight: bold !important;
+  white-space: nowrap !important;
 }
 
 .insignia-2026 {
-  background-color: #ff4200 !important;
-  color: #ffe000 !important;
-  border: 2px solid #00ff16 !important;
-  border-radius: 8px !important;
-  padding: 3px 9px !important;
-}
-
-.marca-web-independiente {
-  display: flex !important;
-  align-items: center !important;
-  gap: 7px !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+  white-space: nowrap !important;
 }
 
 @media (min-width: 900px) {
-  .barra-marca-independiente {
-    max-width: 640px !important;
+  .logo-web-indep {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+  }
+  .texto-web-indep {
+    font-size: 1.4rem !important;
+  }
+  .insignia-2026 {
+    font-size: 14px !important;
   }
 }
 
@@ -2914,7 +2920,7 @@ footer.rectangulo-frase {
 
 <!-- Foto de perfil (Avatar) 👤-->
 <div class="contenedor-avatar">
-  <img src="https://gravatar.com" alt="Foto de Perfil" aria-hidden="true" draggable="false" oncontextmenu="return false;">
+  <img src="https://0.gravatar.com/avatar/4e2ac996c9fb269ba1e9b81fd52f9b68c6895b27ff9a16baa2a52880ce30f5c9?size=512&d=initials" alt="Foto de Perfil" aria-hidden="true" draggable="false" oncontextmenu="return false;">
 </div>
 
 <!-- Barra independiente: 2026 (izq) y TreeLinks (der) 🌳 -->
