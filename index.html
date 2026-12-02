@@ -2779,8 +2779,11 @@ footer.rectangulo-frase {
   }
 }
 
-/* === REDUCIR MINI RELOJ SOLO EN MODO ESCRITORIO DE TELÉFONOS === */
+/* === REDUCIR MINI RELOJ Y CLIMA/TEMP SOLO EN MODO ESCRITORIO DE TELÉFONOS === */
 @media (min-width: 900px) and (pointer: coarse) {
+  .fila-reloj-clima > .bloque-clima {
+    font-size: 19px !important;
+  }
   .mini-reloj-agujas {
     width: 24px !important;
     height: 24px !important;
