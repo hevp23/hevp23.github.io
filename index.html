@@ -2580,6 +2580,13 @@ footer.rectangulo-frase {
     font-size: clamp(19px, 5.2vw, 25px) !important;
 }
 
+/* Ajuste en teléfono horizontal para clima y temperatura */
+@media screen and (orientation: landscape) and (max-width: 899px) {
+    .fila-reloj-clima > .bloque-clima {
+        font-size: 18px !important;
+    }
+}
+
 /* Rectángulo central: fecha, hora y ubicación */
 .fila-reloj-clima > .caja-reloj-centro,
 .fila-reloj-clima > div:has(> #reloj-actual) {
@@ -2610,6 +2617,13 @@ footer.rectangulo-frase {
 
 #ubicacion-actual {
     font-size: clamp(9.5px, 3vw, 12.5px) !important;
+}
+
+/* Ajuste en teléfono horizontal para ubicación */
+@media screen and (orientation: landscape) and (max-width: 899px) {
+    #ubicacion-actual {
+        font-size: 9px !important;
+    }
 }
 
 /* Reloj: conservar el contenido dentro del cuadro */
