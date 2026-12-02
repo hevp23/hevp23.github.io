@@ -2862,6 +2862,36 @@ footer.rectangulo-frase {
   }
 }
 
+/* === BARRA INDEPENDIENTE: 2026 (IZQ) Y TREELINKS (DER) === */
+.barra-marca-independiente {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 92% !important;
+  max-width: 440px !important;
+  margin: 8px auto 6px auto !important;
+}
+
+.insignia-2026 {
+  background-color: #ff4200 !important;
+  color: #ffe000 !important;
+  border: 2px solid #00ff16 !important;
+  border-radius: 8px !important;
+  padding: 3px 9px !important;
+}
+
+.marca-web-independiente {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+@media (min-width: 900px) {
+  .barra-marca-independiente {
+    max-width: 640px !important;
+  }
+}
+
     </style>
 
 <style>
@@ -2884,9 +2914,20 @@ footer.rectangulo-frase {
 
 <!-- Foto de perfil (Avatar) 👤-->
 <div class="contenedor-avatar">
-  <img src="https://0.gravatar.com/avatar/4e2ac996c9fb269ba1e9b81fd52f9b68c6895b27ff9a16baa2a52880ce30f5c9?size=512&d=initials" alt="Foto de Perfil" aria-hidden="true" draggable="false" oncontextmenu="return false;">
+  <img src="https://gravatar.com" alt="Foto de Perfil" aria-hidden="true" draggable="false" oncontextmenu="return false;">
 </div>
 
+<!-- Barra independiente: 2026 (izq) y TreeLinks (der) 🌳 -->
+<div class="barra-marca-independiente" aria-hidden="true">
+  <span class="insignia-2026">📅 2026</span>
+
+  <div class="marca-web-independiente">
+    <img src="treelinks.jpg" alt="Logo TreeLinks" class="logo-web-indep" draggable="false" oncontextmenu="return false;">
+    <span class="texto-web-indep">
+      <span style="color: #ffe000 !important;">Tree</span><span style="color: #ff4200 !important;">L<span class="punto-verde">ı</span>nks</span>
+    </span>
+  </div>
+</div>
 
 <!--Botón Traductor 🇪🇸/🇬🇧-->
 <aside class="idioma-flotante-izq" aria-hidden="true">
@@ -3107,31 +3148,23 @@ footer.rectangulo-frase {
   </div>
   </div>
 
-<!-- === FILA SEPARADA: Teléfono / TreeLinks / Correo === -->
-<div class="fila-contacto" style="display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; max-width: 320px !important; margin: 17px auto 12px auto !important; gap: 40px !important;" aria-hidden="true" ;>
+<!-- === FILA SEPARADA: Teléfono / Correo centrados === -->
+<div class="fila-contacto" style="display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; max-width: 320px !important; margin: 14px auto 12px auto !important; gap: 48px !important;" aria-hidden="true">
 
   <!-- Teléfono -->
   <div class="icono-red-con-nombre">
     <a href="tel:+50379037911" class="btn-red social-telefono" title="Teléfono">
-      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <svg xmlns="http://w3.org" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
         <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
       </svg>
     </a>
     <span class="nombre-red" data-es="Teléfono" data-en="Phone">Teléfono</span>
   </div>
 
-  <!-- Logo TreeLinks (centro) -->
-  <div class="marca-web-contenedor" style="margin: 0 !important;">
-    <img src="treelinks.jpg" alt="Logo TreeLinks" class="logo-web" draggable="false" oncontextmenu="return false;" aria-hidden="true">
-    <span class="texto-web">
-      <span style="color: #ffe000 !important;">Tree</span><span style="color: #ff4200 !important;">L<span class="punto-verde">ı</span>nks</span>
-    </span>
-  </div>
-
   <!-- Correo -->
   <div class="icono-red-con-nombre">
     <a href="mailto:hectoreduardovalladaresperez@protonmail.com" class="btn-red social-correo" title="Correo">
-      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+      <svg xmlns="http://w3.org" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
         <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
       </svg>
     </a>
@@ -3139,7 +3172,6 @@ footer.rectangulo-frase {
   </div>
 
 </div>
-
     
 </div>
 
