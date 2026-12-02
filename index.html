@@ -2908,21 +2908,20 @@ footer.rectangulo-frase {
   z-index: 6 !important;
 }
 
-.insignia-2026 {
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  color: #ffe000 !important;
-  font-size: 17px !important;
-  font-weight: 900 !important;
-  text-shadow: 1px 1px 2px rgba(0,0,0,0.4) !important;
+.logo-web-indep {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #00ff16 !important;
 }
 
-.marca-web-independiente {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 2px !important;
+.texto-web-indep {
+  font-size: 1.15rem !important;
+  font-weight: bold !important;
+  white-space: nowrap !important;
 }
 
 @media (min-width: 900px) {
@@ -2956,16 +2955,15 @@ footer.rectangulo-frase {
   <img src="https://0.gravatar.com/avatar/4e2ac996c9fb269ba1e9b81fd52f9b68c6895b27ff9a16baa2a52880ce30f5c9?size=512&d=initials" alt="Foto de Perfil" aria-hidden="true" draggable="false" oncontextmenu="return false;">
 </div>
 
-<!-- Barra independiente: 2026 (izq) y TreeLinks (der) 🌳 -->
+<!-- Barra independiente: Logo (izq) y Nombre TreeLinks (der) 🌳 -->
 <div class="barra-marca-independiente" aria-hidden="true">
-  <span class="insignia-2026">2026</span>
+  <img src="treelinks.jpg" alt="Logo TreeLinks" class="logo-web-indep" draggable="false" oncontextmenu="return false;">
 
-  <div class="marca-web-independiente">
-    <img src="treelinks.jpg" alt="Logo TreeLinks" class="logo-web-indep" draggable="false" oncontextmenu="return false;">
-    <span class="texto-web-indep">
-      <span style="color: #ffe000 !important;">Tree</span><span style="color: #ff4200 !important;">L<span class="punto-verde">ı</span>nks</span>
-    </span>
-  </div>
+  <span class="texto-web-indep">
+    <span style="color: #ffe000 !important;">Tree</span><span style="color: #ff4200 !important;">L<span class="punto-verde">ı</span>nks</span>
+  </span>
+</div>
+
 </div>
 
 <!--Botón Traductor 🇪🇸/🇬🇧-->
