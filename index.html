@@ -167,21 +167,26 @@
             margin-bottom: 5px;
         }
 
-        .username {
-    font-size: 17px;
-    color: #ffe000;
-    margin-bottom: 25px;
-    display: block;
-    background-color: #ff4200;
-    border: 2px solid #00ff16;
-    padding: 1px 7px;
-    border-radius: 7px;
-    font-weight: bold;
-    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.25);
-    width: fit-content;
-    margin-left: auto !important;
-    margin-right: auto !important;
-        }
+        /* --- HANDLE @hevp23 --- */
+.username {
+  font-size: 17px;
+  color: #ffe000;
+  margin-bottom: 25px;
+  display: block;
+  background-color: #ff4200;
+  border: 2px solid #00ff16;
+  padding: 1px 7px;
+  border-radius: 7px;
+  font-weight: bold;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.25);
+  width: fit-content;
+  position: absolute !important;
+  right: 15px !important;
+  top: 300px !important;
+  z-index: 100 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
 
         .links-container {
             width: 100%;
@@ -460,33 +465,40 @@
   display: none !important;         
 }
 
-/* --- LOGO Y NOMBRE DE LA WEB (Chiquito, redondo y a la par) --- */
+/* --- LOGO Y NOMBRE DE LA WEB (Apilados a la IZQUIERDA) --- */
 .marca-web-contenedor {
   display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 10px !important;
-  margin: 15px auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  margin: 15px 0 15px 20px !important;
+  position: absolute !important;
+  left: 15px !important;
+  top: 280px !important;
+  z-index: 100 !important;
 }
 
 .logo-web {
   width: 32px !important;       
   height: 32px !important;      
   border-radius: 50% !important; 
-  object-fit: cover !important;  
-  /* ¡Quitamos la línea del borde amarillo de aquí! */
+  object-fit: cover !important;
 }
 
 .texto-web {
-  font-size: 1.2rem !important;
+  font-size: 1rem !important;
   font-weight: bold !important;
   color: #ffe000 !important;
   text-decoration: none !important;
+  margin-top: -5px !important;
 }
+
 .punto-verde {
   position: relative;
   display: inline-block;
 }
+
 .punto-verde::before {
   content: '';
   position: absolute;
@@ -498,6 +510,29 @@
   background: #00ff16;
   border-radius: 50%;
 }
+/* Logo y TreeLinks más grandes en PC */
+.marca-web-contenedor {
+  left: calc(50% - 220px) !important;
+  top: 700px !important;
+}
+
+.logo-web {
+  width: 44px !important;
+  height: 44px !important;
+}
+
+.texto-web {
+  font-size: 1.3rem !important;
+}
+
+/* @hevp23 más grande en PC */
+.username {
+  right: calc(50% - 220px) !important;
+  top: 720px !important;
+  font-size: 24px;
+  padding: 2px 14px;
+  border-radius: 10px;
+        }
 /* BOTÓN MUSICAL ▶️/⏸️ */
 .musica-flotante-der {
   position: absolute;   
