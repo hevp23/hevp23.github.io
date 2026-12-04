@@ -2957,11 +2957,6 @@ footer.rectangulo-frase {
   white-space: nowrap !important;
 }
 
-@media (min-width: 900px) {
-  .barra-marca-independiente {
-    max-width: 640px !important;
-  }
-}
 .marca-izquierda-apilada {
   display: flex !important;
   flex-direction: column !important;
@@ -2975,6 +2970,19 @@ footer.rectangulo-frase {
   padding: 2px 8px !important;
 }
 
+/* === EXCLUSIVO MÓVIL HORIZONTAL (NO AFECTA VERTICAL NI PC) === */
+@media screen and (orientation: landscape) and (max-width: 899px) {
+  .barra-marca-independiente {
+    margin-top: -27px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .bloque-biografia-principal {
+    margin-top: 49px !important;
+  }
+}
+
+/* === PC / LAPTOPS / MODO ESCRITORIO === */
 @media (min-width: 900px) {
   .barra-marca-independiente {
     max-width: 640px !important;
@@ -2984,16 +2992,6 @@ footer.rectangulo-frase {
     padding: 3px 12px !important;
   }
 }
-    /* Bajar Logo + TreeLinks y @hevp23 para que no pisen la portada en horizontal */
-    .barra-marca-independiente {
-        margin-top: -27px !important;
-        margin-bottom: 14px !important;
-    }
-
-    /* Bajar un poco la biografía y todo lo de abajo en horizontal */
-    .bloque-biografia-principal {
-        margin-top: 49px !important;
-    }
 
     </style>
 
