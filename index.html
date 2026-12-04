@@ -1423,49 +1423,6 @@ img, audio, video {
     color: #ff4200 !important;            /* 👈 Letra Naranja */
     border: 2px solid #ffe000 !important; /* 👈 Borde Amarillo */
 }
-        
-/* -- ARREGLO PARA MODO HORIZONTAL (LANDSCAPE) ➡️ --- */
-@media  screen and ( orientation : landscape )  {
-    
-    /* ✅ BOTONES DE TRADUCTOR Y MÚSICA: posición correcta */
-    . idioma-flotante-izq  {
-        superior : 515 px  !importante ;
-        izquierda : 35 px  !importante ;
-    }
-    
-    . musica-flotante-der  {
-        superior : 515 px  !importante ;
-        derecha : 35 px  !importante ;
-    }
-    
-    /* ✅ AVATAR: subido para quedar justo en la mitad de la portada */
-    . contenedor-avatar  {
-        margen superior : -60 px  !importante ;
-    }
-    
-    . contenedor-avatarimg  {
-        ancho : 110 px  !importante ;
-        altura : 110 px  !importante ;
-    }
-    
-    /* ✅ PORTADA: ocupa todo el ancho y permite desplazarse desde cualquier parte 🖼️ */
-    . portada-img  {
-        ancho : 100 %  !importante ;
-        altura : auto  !important ;
-        altura máxima : ninguna  !importante ;
-        object-fit : ¡rellenar  !importante ;
-        posición del objeto : centro  !importante ;
-        margen inferior : -30 px  !importante ;
-        mostrar : bloque  !importante ;
-        desbordamiento : visible  !importante ;
-        eventos de puntero : ninguno  ! Importante ;   /* 🔑 Permite desplazarse desde toda la imagen */
-    }
-    
-    /* ✅ NOMBRE EN EL LISTÓN: tamaño normal */
-    . cinta  {
-        font-size : 17.9 px  !important ;
-        relleno : 12 px  25 px  !importante ;
-    }
 
 /* ✅ FILA CLIMA-RELOJ-TEMPERATURA: separados 1px del reloj ⏰🌡️ */
     .fila-reloj-clima {
@@ -1782,12 +1739,12 @@ html, body {
 /* === 📱 CORRECCIÓN: BOTONES FLOTANTES EN MÓVIL HORIZONTAL  === */
 @media screen and (orientation: landscape) and (max-width: 899px) {
     .idioma-flotante-izq {
-        top: 585px !important; /* Lo bajamos para que quede centrado en la portada */
+        top: 550px !important; /* Lo bajamos para que quede centrado en la portada */
         left: calc(50% - 175px) !important;
     }
 
     .musica-flotante-der {
-        top: 585px !important; /* Lo bajamos para que quede centrado en la portada */
+        top: 550px !important; /* Lo bajamos para que quede centrado en la portada */
         right: calc(50% - 175px) !important;
     }
 }
@@ -2691,12 +2648,12 @@ footer.rectangulo-frase {
 /* === MODO ESCRITORIO EN TELÉFONO: VERTICAL (BAJADOS) === */
 @media (min-width: 900px) and (pointer: coarse) and (max-aspect-ratio: 1/1) {
   .idioma-flotante-izq {
-    top: 585px !important; /* ⬇️ Bajados para alinear con @hevp23 / bio */
+    top: 550px !important; /* ⬇️ Bajados para alinear con @hevp23 / bio */
     left: calc(50% - 190px) !important;
   }
 
   .musica-flotante-der {
-    top: 585px !important;
+    top: 550px !important;
     right: calc(50% - 190px) !important;
   }
 }
