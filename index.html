@@ -2017,7 +2017,7 @@ footer.rectangulo-frase {
         
 .lupa-buscador-pill {
   position: absolute;
-  right: 4px;
+  right: 4px; /* 👈 Mantiene exactamente la misma distancia visual que los 2px de padding en Billy AI */
   top: 50%;
   transform: translateY(-50%);
   width: 35px;
@@ -2036,14 +2036,14 @@ footer.rectangulo-frase {
   align-items: center;
   justify-content: flex-start;
   gap: 7px;
-  padding: 0 12px 0 4px;
+  padding: 0 12px 0 2px; /* 👈 Cambiado de 4px a 2px en la izquierda */
   border: 2px solid #00FF16;
   border-radius: 50px;
   background: #FFE000;
   color: #FF4200;
   font-size: 15px;
   font-weight: 600;
-        }
+}
 
 .avatar-billy-pill {
   width: 35px;
