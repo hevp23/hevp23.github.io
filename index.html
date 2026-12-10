@@ -2756,15 +2756,15 @@ footer.rectangulo-frase {
 /* PC, Laptops y Modo Escritorio mantienen su tamaño grande intacto */
 @media (min-width: 900px) {
   .mini-reloj-agujas {
-    width: 28px !important;
-    height: 28px !important;
-    min-width: 28px !important;
-    min-height: 28px !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
   }
-  .mini-reloj-agujas .aguja.hora { width: 2.5px !important; height: 6.5px !important; margin-left: -1.25px !important; }
-  .mini-reloj-agujas .aguja.minuto { width: 2px !important; height: 9px !important; margin-left: -1px !important; }
-  .mini-reloj-agujas .aguja.segundo { width: 1px !important; height: 10px !important; margin-left: -0.5px !important; }
-  .mini-reloj-agujas .centro { width: 4px !important; height: 4px !important; }
+  .mini-reloj-agujas .aguja.hora { width: 2px !important; height: 5px !important; margin-left: -1px !important; }
+  .mini-reloj-agujas .aguja.minuto { width: 1.5px !important; height: 7px !important; margin-left: -0.75px !important; }
+  .mini-reloj-agujas .aguja.segundo { width: 1px !important; height: 8px !important; margin-left: -0.5px !important; }
+  .mini-reloj-agujas .centro { width: 3px !important; height: 3px !important; }
 }
 
 /* === SEPARAR RELOJ DE LA BIOGRAFÍA SOLO EN MÓVIL VERTICAL === */
@@ -2972,15 +2972,16 @@ footer.rectangulo-frase {
 
 /* Ajuste para horizontal (landscape) */
 @media screen and (orientation: landscape) and (max-width: 899px) {
-    #boton-billy-ai {
-        padding-left: 4px !important;
-    }
+  #boton-billy-ai {
+    padding-left: 4px !important;
+  }
 
-    .lupa-buscador-pill {
-        right:4.5px !important;
-        {
+  .lupa-buscador-pill {
+    right: 4.5px !important;
+  }
+}
 
-/* Ajuste exclusivo para PC y Modo Escritorio (donde la píldora mide 46px-47px de alto) */
+/* Ajuste exclusivo para PC y Modo Escritorio */
 @media (min-width: 900px) {
   #boton-billy-ai {
     padding-left: 7px !important;
@@ -2988,7 +2989,14 @@ footer.rectangulo-frase {
   .lupa-buscador-pill {
     right: 5.5px !important;
   }
+  /* Evita que los números de temperatura se salgan de su cuadrito en PC */
+  #temp-num {
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
 }
+
+</style>
 
     </style>
 
