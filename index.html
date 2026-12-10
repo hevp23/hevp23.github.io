@@ -2984,14 +2984,19 @@ footer.rectangulo-frase {
 /* Ajuste exclusivo para PC y Modo Escritorio */
 @media (min-width: 900px) {
   #boton-billy-ai {
-    padding-left: 7px !important;
+    padding-left: 3.5px !important; /* 👈 Regresa el avatar a su posición original a la izquierda */
+  }
+  .avatar-billy-pill {
+    width: 33px !important; /* 👈 1px más pequeño en PC y Laptops */
+    height: 33px !important;
+    flex: 0 0 33px !important;
   }
   .lupa-buscador-pill {
     right: 5.5px !important;
   }
-  /* Evita que los números de temperatura se salgan de su cuadrito en PC */
+  /* Tamaño intermedio ideal para los números de temperatura en PC */
   #temp-num {
-    font-size: 16px !important;
+    font-size: 19px !important; /* 👈 Subido de 16px a 19px */
     line-height: 1.2 !important;
   }
 }
