@@ -3405,11 +3405,16 @@ footer.rectangulo-frase {
 
 </div>
 
-<!-- Frase diaria automática (cambia cada día en ES/EN) ✨ -->
-<div style="background-color: #FFE000; border: 2px solid #00FF16; border-radius: 7px; color: #FF4200; padding: 7px 14px; margin: 25px auto 0 auto; width: 90%; max-width: 640px; text-align: center; font-size: 17px; font-weight: bold; box-shadow: 0 4px 7px rgba(0,0,0,0.2); box-sizing: border-box;">
-  <p id="frase-diaria-treelinks" style="margin: 0; color: #FF4200;">Hoy va a pasarte algo increíble</p>
-</div>
+<!-- Cuadro amarillo de Frase Diaria con Imagen Panorámica -->
+<div id="caja-frase-diaria" style="background-color: #FFE000; border: 2px solid #00FF16; border-radius: 14px; padding: 12px 14px; margin: 16px auto; max-width: 400px; text-align: center; box-shadow: 0 4px 7px rgba(0,0,0,0.25); display: flex; flex-direction: column; align-items: center; gap: 10px;">
+  
+  <span id="frase-diaria-treelinks" style="font-size: 16px; font-weight: bold; color: #FF4200; line-height: 1.3;">
+    Cargando frase...
+  </span>
 
+  <img id="imagen-frase-diaria" src="" alt="Frase del día" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; border: 2px solid #FF4200; display: block;">
+
+</div>
 
 <!-- Código QR -->
 <div style="width: 100%; margin-top: 40px; margin-bottom: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
@@ -3542,31 +3547,62 @@ footer.rectangulo-frase {
   actualizarReloj();   // 👈 luego arranca el reloj
   setInterval(actualizarReloj, 1000);
 
-  // 💬 FRASE DIARIA BILINGÜE (Cambia automáticamente cada día)
+    // 💬 FRASE DIARIA BILINGÜE + IMAGEN PANORÁMICA (Cambia automáticamente cada día)
   const frasesDiarias = [
-    { es: "Hoy es un buen día para empezar algo nuevo", en: "Today is a good day to start something new" },
-    { es: "Sonríe, la vida es hermosa", en: "Smile, life is beautiful" },
-    { es: "Un paso a la vez y llegarás lejos", en: "One step at a time and you will go far" },
-    { es: "Tu actitud determina tu día", en: "Your attitude determines your day" },
-    { es: "Cree en ti, puedes con todo", en: "Believe in yourself, you can do anything" },
-    { es: "Hoy va a pasarte algo increíble", en: "Something amazing is going to happen to you today" },
-    { es: "La paciencia trae grandes recompensas", en: "Patience brings great rewards" }
+    {
+      es: "Cada nuevo día es una oportunidad para empezar con fe y alegría",
+      en: "Every new day is an opportunity to start with faith and joy",
+      img: "https://unsplash.com"
+    },
+    {
+      es: "Los grandes logros comienzan con pequeños pasos constantes",
+      en: "Great achievements begin with small, consistent steps",
+      img: "https://unsplash.com"
+    },
+    {
+      es: "Mantén tu mente enfocada y tu corazón tranquilo",
+      en: "Keep your mind focused and your heart peaceful",
+      img: "https://unsplash.com"
+    },
+    {
+      es: "La creatividad y el esfuerzo siempre dejan huella",
+      en: "Creativity and effort always leave a mark",
+      img: "https://unsplash.com"
+    },
+    {
+      es: "Agradece lo que tienes hoy mientras construyes tu mañana",
+      en: "Be grateful for what you have today while building your tomorrow",
+      img: "https://unsplash.com"
+    },
+    {
+      es: "Tu dedicación de hoy es el éxito que celebrarás mañana",
+      en: "Your dedication today is the success you will celebrate tomorrow",
+      img: "https://unsplash.com"
+    },
+    {
+      es: "Disfruta la calma, recarga energías y sigue adelante",
+      en: "Enjoy the calm, recharge your energy, and keep moving forward",
+      img: "https://unsplash.com"
+    }
   ];
 
   function actualizarFraseDiaria() {
     const elFrase = document.getElementById('frase-diaria-treelinks');
+    const elImg = document.getElementById('imagen-frase-diaria');
     if (!elFrase) return;
+
     const ahora = new Date();
     const diaDelAno = Math.floor((ahora - new Date(ahora.getFullYear(), 0, 1)) / 86400000);
     const fraseHoy = frasesDiarias[diaDelAno % frasesDiarias.length];
+
     elFrase.textContent = (idiomaActual === 'en') ? fraseHoy.en : fraseHoy.es;
+
+    if (elImg && fraseHoy.img) {
+      elImg.src = fraseHoy.img;
+      elImg.alt = (idiomaActual === 'en') ? fraseHoy.en : fraseHoy.es;
+    }
   }
   actualizarFraseDiaria();
-    
-      const inpBuscador = document.getElementById('buscadorTreeLinks');
-    if (inpBuscador) {
-      inpBuscador.placeholder = (idiomaActual === 'en') ? 'Search' : 'Buscar';
-    }
 
 // 🌍 UBICACIÓN DEL VISITANTE (por IP) - CON TRADUCCIÓN ES/EN
   let datosUbicacion = null;
