@@ -4179,20 +4179,6 @@ function pintarClima() {
   }
 
   actualizarMediaSession(); // Para que la primera canción ya tenga su ficha lista
-        
-        // Agregar emoji 📖 al final del versículo diario automáticamente
-function decorarVersiculoConBiblia() {
-  // Busca el párrafo o span del versículo dentro de Comunidad (ajusta el ID si es distinto, ej. #versiculo-texto)
-  const posiblesVersiculos = document.querySelectorAll('#pantalla-comunidad p, #versiculo-texto, .versiculo-texto');
-  posiblesVersiculos.forEach(el => {
-    const texto = el.textContent.trim();
-    // Verifica que sea el texto del versículo (y no la cita bíblica que es un enlace <a>)
-    if (texto.length > 15 && !el.querySelector('a') && !texto.endsWith('📖')) {
-      el.textContent = texto + ' 📖';
-    }
-  });
-}
-decorarVersiculoConBiblia();
     </script>
 <script>
 /* ✅ BLOQUEO UNIVERSAL DE IMÁGENES - Compatible con TODOS los navegadores (Edge, Chrome, Firefox, Safari, iOS, Android) */
@@ -4966,28 +4952,12 @@ function agregarMensaje(texto, tipo) {
         : '¡Hola! Soy Billy, el asistente de TreeLinks. ¿En qué te puedo ayudar?';
     }
 
-    // 1️⃣ PRIMERO va el contador (para que no lo intercepte la palabra "enlaces")
-    if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
-      ultimoTema = 'estadisticas';
-      const stats = typeof calcularEstadisticasTreeLinks === 'function'
-        ? calcularEstadisticasTreeLinks()
-        : { totalGeneral: 375, desglose: [] };
-
-      const listaCategorias = stats.desglose
-        .map(s => `${esIngles ? s.en : s.es}: ${s.cantidad}`)
-        .join(' · ');
-
-      return esIngles
-        ? `TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.`
-        : `TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.`;
-    }
-        // Preguntar cuántos enlaces hay en una sección específica (ej. "¿cuántos enlaces hay en Juegos?")
-    if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || /(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q)) {
+    // 1️⃣ PRIMERO: Preguntar cuántos enlaces hay en una sección específica (ej. "¿cuántos enlaces hay en Comunidad?")
+    if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || (/(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q))) {
       const stats = typeof calcularEstadisticasTreeLinks === 'function'
         ? calcularEstadisticasTreeLinks()
         : { desglose: [] };
 
-      // Normaliza acentos para comparar fácil
       const qLimpia = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
       const seccionEncontrada = stats.desglose.find(s => {
@@ -5005,7 +4975,23 @@ function agregarMensaje(texto, tipo) {
       }
     }
 
-    // 2️⃣ DESPUÉS va el bloque del buscador
+    // 2️⃣ SEGUNDO: Preguntar por el total general de TreeLinks
+    if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
+      ultimoTema = 'estadisticas';
+      const stats = typeof calcularEstadisticasTreeLinks === 'function'
+        ? calcularEstadisticasTreeLinks()
+        : { totalGeneral: 375, desglose: [] };
+
+      const listaCategorias = stats.desglose
+        .map(s => `${esIngles ? s.en : s.es}: ${s.cantidad}`)
+        .join(' · ');
+
+      return esIngles
+        ? `TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.`
+        : `TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.`;
+    }
+
+    // 3️⃣ TERCERO: El bloque del buscador
     if (/buscar|buscador|enlace|link|encontrar|search|find/.test(q)) {
       ultimoTema = 'buscador';
       return esIngles
