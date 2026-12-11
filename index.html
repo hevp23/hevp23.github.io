@@ -4945,13 +4945,30 @@ function agregarMensaje(texto, tipo) {
     const q = normalizar(pregunta);
     const esIngles = idioma() === 'en'; // ¡AQUÍ ESTABA EL ERROR! Ahora evalúa verdadero/falso correctamente.
 
-    if (/^(hola|hey|buenas|hello|hi|good morning|good afternoon)/.test(q)) {
+        if (/^(hola|hey|buenas|hello|hi|good morning|good afternoon)/.test(q)) {
       ultimoTema = 'saludo';
       return esIngles
         ? 'Hello! I am Billy, the TreeLinks assistant. How can I help you?'
         : '¡Hola! Soy Billy, el asistente de TreeLinks. ¿En qué te puedo ayudar?';
     }
 
+    // 1️⃣ PRIMERO va el contador (para que no lo intercepte la palabra "enlaces")
+    if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
+      ultimoTema = 'estadisticas';
+      const stats = typeof calcularEstadisticasTreeLinks === 'function'
+        ? calcularEstadisticasTreeLinks()
+        : { totalGeneral: 375, desglose: [] };
+
+      const listaCategorias = stats.desglose
+        .map(s => `${esIngles ? s.en : s.es}: ${s.cantidad}`)
+        .join(' · ');
+
+      return esIngles
+        ? `TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.`
+        : `TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.`;
+    }
+
+    // 2️⃣ DESPUÉS va el bloque del buscador
     if (/buscar|buscador|enlace|link|encontrar|search|find/.test(q)) {
       ultimoTema = 'buscador';
       return esIngles
@@ -5005,21 +5022,6 @@ function agregarMensaje(texto, tipo) {
       return esIngles
         ? 'You are welcome! I am here to help you explore TreeLinks.'
         : '¡Con gusto! Estoy aquí para ayudarte a explorar TreeLinks.';
-    }
-
-        if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
-      ultimoTema = 'estadisticas';
-      const stats = typeof calcularEstadisticasTreeLinks === 'function'
-        ? calcularEstadisticasTreeLinks()
-        : { totalGeneral: 375, desglose: [] };
-
-      const listaCategorias = stats.desglose
-        .map(s => `${esIngles ? s.en : s.es}: ${s.cantidad}`)
-        .join(' · ');
-
-      return esIngles
-        ? `TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.`
-        : `TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.`;
     }
 
     if (/^(y|tambien|también|como|cómo|cual|cuál|eso|that|and|also|how)/.test(q) && ultimoTema) {
