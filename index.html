@@ -4179,8 +4179,7 @@ function pintarClima() {
   }
 
   actualizarMediaSession(); // Para que la primera canción ya tenga su ficha lista
-        </script>
-    <script>
+        
         // Agregar emoji 📖 al final del versículo diario automáticamente
 function decorarVersiculoConBiblia() {
   // Busca el párrafo o span del versículo dentro de Comunidad (ajusta el ID si es distinto, ej. #versiculo-texto)
@@ -4981,7 +4980,7 @@ function agregarMensaje(texto, tipo) {
       return esIngles
         ? `TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.`
         : `TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.`;
-    
+    }
         // Preguntar cuántos enlaces hay en una sección específica (ej. "¿cuántos enlaces hay en Juegos?")
     if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || /(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q)) {
       const stats = typeof calcularEstadisticasTreeLinks === 'function'
