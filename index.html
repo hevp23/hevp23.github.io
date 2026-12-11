@@ -5124,12 +5124,17 @@ function agregarMensaje(texto, tipo) {
     
 <script>
   document.addEventListener("DOMContentLoaded", function() {
-    // Selecciona únicamente los enlaces dentro de las 14 pantallas internas
-    const enlacesInternos = document.querySelectorAll('.pantalla-interna a.boton-interno');
+    // 1. Cuenta todos los enlaces de las 14 pantallas internas
+    const enlacesInternos = document.querySelectorAll('.pantalla-interna a.boton-interno').length;
+    
+    // 2. Cuenta los enlaces de Teléfono y Correo de la fila de contacto
+    const enlacesContacto = document.querySelectorAll('.fila-contacto a').length;
+    
+    const total = enlacesInternos + enlacesContacto;
     const contadorEl = document.getElementById('contador-enlaces-total');
     
     if (contadorEl) {
-      contadorEl.textContent = enlacesInternos.length;
+      contadorEl.textContent = total;
     }
   });
 </script>
