@@ -5223,7 +5223,7 @@ function agregarMensaje(texto, tipo) {
         
         const esIngles = (typeof idiomaActual !== 'undefined' && idiomaActual === 'en');
         badge.innerHTML = `
-          <span style="font-size: 18px; font-weight: bold; color: #FFE000; line-height: 1.2;">${aEmojis(sec.cantidad)}</span>
+          <span style="font-size: 17px; font-weight: bold; color: #FFE000; line-height: 1.2;">${aEmojis(sec.cantidad)}</span>
           <span style="font-size: 11px; font-weight: bold; color: #FFE000;" data-es="Enlaces" data-en="Links">${esIngles ? 'Links' : 'Enlaces'}</span>
         `;
         
@@ -5231,6 +5231,25 @@ function agregarMensaje(texto, tipo) {
         tituloEl.insertAdjacentElement('afterend', badge);
       }
     });
+          // 3. Vigila el cuadro del versículo en Comunidad y siempre le agrega 📖 al final
+    const pantallaComunidad = document.getElementById('comunidad') || document.getElementById('pantalla-comunidad');
+    if (pantallaComunidad) {
+      const agregarBiblia = () => {
+        const elementos = pantallaComunidad.querySelectorAll('p, div, span');
+        elementos.forEach(el => {
+          if (el.children.length === 0) {
+            const txt = el.textContent.trim();
+            if (txt.length > 25 && !txt.endsWith('📖') && !el.closest('a')) {
+              el.textContent = txt + ' 📖';
+            }
+          }
+        });
+      };
+
+      agregarBiblia();
+      const observador = new MutationObserver(agregarBiblia);
+      observador.observe(pantallaComunidad, { childList: true, subtree: true, characterData: true });
+    }
   });
 </script>
 <script>
