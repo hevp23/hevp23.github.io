@@ -3262,7 +3262,6 @@ footer.rectangulo-frase {
   </div>
   </div>
 
-<!-- === FILA SEPARADA: Teléfono / Correo centrados === -->
 <!-- === FILA SEPARADA: Teléfono / Contador / Correo centrados === -->
 <div class="fila-contacto" style="display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; max-width: 400px !important; margin: 14px auto 12px auto !important; gap: 57px !important;" aria-hidden="true">
 
@@ -3277,9 +3276,9 @@ footer.rectangulo-frase {
   </div>
 
   <!-- Cuadrito Contador de Enlaces -->
-  <div style="background-color: #FF4200; border: 2px solid #00FF16; border-radius: 7px; padding: 7px 14px; text-align: center; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 95px;">
-    <span style="font-size: 10px; font-weight: bold; color: #FFE000; text-transform: uppercase; letter-spacing: 0.5px;" data-es="Enlaces" data-en="Links">Enlaces</span>
-    <span id="contador-enlaces-total" style="font-size: 20px; font-weight: 900; color: #FFE000; line-height: 1.1;">0</span>
+  <div style="background-color: #FF4200; border: 2px solid #00FF16; border-radius: 7px; padding: 6px 12px; text-align: center; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 95px; gap: 2px;">
+    <span id="contador-enlaces-total" style="font-size: 19px; font-weight: bold; color: #FFE000; line-height: 1.2;">0️⃣</span>
+    <span style="font-size: 11px; font-weight: bold; color: #FFE000; letter-spacing: 0.3px;" data-es="Enlaces" data-en="Links">Enlaces</span>
   </div>
 
   <!-- Correo -->
@@ -5124,17 +5123,18 @@ function agregarMensaje(texto, tipo) {
     
 <script>
   document.addEventListener("DOMContentLoaded", function() {
-    // 1. Cuenta todos los enlaces de las 14 pantallas internas
     const enlacesInternos = document.querySelectorAll('.pantalla-interna a.boton-interno').length;
-    
-    // 2. Cuenta los enlaces de Teléfono y Correo de la fila de contacto
     const enlacesContacto = document.querySelectorAll('.fila-contacto a').length;
-    
     const total = enlacesInternos + enlacesContacto;
     const contadorEl = document.getElementById('contador-enlaces-total');
     
     if (contadorEl) {
-      contadorEl.textContent = total;
+      // Usa tu función emojisNumericos si existe, o convierte cada dígito a emoji
+      if (typeof emojisNumericos === 'function') {
+        contadorEl.textContent = emojisNumericos(String(total));
+      } else {
+        contadorEl.textContent = String(total).replace(/\d/g, d => d + '\uFE0F\u20E3');
+      }
     }
   });
 </script>
