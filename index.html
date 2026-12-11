@@ -4943,7 +4943,8 @@ function agregarMensaje(texto, tipo) {
 
   function responder(pregunta) {
     const q = normalizar(pregunta);
-    const esIngles = idioma() === 'en'; // ¡AQUÍ ESTABA EL ERROR! Ahora evalúa verdadero/falso correctamente.
+    const escribioEnIngles = /\b(hello|hi|hey|good morning|good afternoon|how|many|links|what|where|who|total|in|community|social|games|technology|search|find|hector|help)\b/.test(q);
+    const esIngles = idioma() === 'en' || escribioEnIngles;
 
         if (/^(hola|hey|buenas|hello|hi|good morning|good afternoon)/.test(q)) {
       ultimoTema = 'saludo';
