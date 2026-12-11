@@ -3170,6 +3170,12 @@ footer.rectangulo-frase {
         data-en="How can I use the search bar?">
         ¿Cómo puedo utilizar el buscador?
       </button>
+
+      <button type="button" class="sugerencia-billy"
+        data-es="¿Cuántos enlaces hay en total en TreeLinks?"
+        data-en="How many links are there in total on TreeLinks?">
+        ¿Cuántos enlaces hay en total en TreeLinks?
+      </button>
     </div>
   </div>
 
@@ -5001,6 +5007,21 @@ function agregarMensaje(texto, tipo) {
         : '¡Con gusto! Estoy aquí para ayudarte a explorar TreeLinks.';
     }
 
+        if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
+      ultimoTema = 'estadisticas';
+      const stats = typeof calcularEstadisticasTreeLinks === 'function'
+        ? calcularEstadisticasTreeLinks()
+        : { totalGeneral: 375, desglose: [] };
+
+      const listaCategorias = stats.desglose
+        .map(s => `${esIngles ? s.en : s.es}: ${s.cantidad}`)
+        .join(' · ');
+
+      return esIngles
+        ? `TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.`
+        : `TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.`;
+    }
+
     if (/^(y|tambien|también|como|cómo|cual|cuál|eso|that|and|also|how)/.test(q) && ultimoTema) {
       const seguimientos = {
         buscador: esIngles
@@ -5122,20 +5143,69 @@ function agregarMensaje(texto, tipo) {
 </script>
     
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const enlacesInternos = document.querySelectorAll('.pantalla-interna a.boton-interno').length;
-    const enlacesContacto = document.querySelectorAll('.fila-contacto a').length;
-    const total = enlacesInternos + enlacesContacto;
-    const contadorEl = document.getElementById('contador-enlaces-total');
-    
-    if (contadorEl) {
-      // Usa tu función emojisNumericos si existe, o convierte cada dígito a emoji
-      if (typeof emojisNumericos === 'function') {
-        contadorEl.textContent = emojisNumericos(String(total));
-      } else {
-        contadorEl.textContent = String(total).replace(/\d/g, d => d + '\uFE0F\u20E3');
-      }
+  // Función auxiliar para convertir números a emojis (por si se llama antes o después)
+  function aEmojis(num) {
+    if (typeof emojisNumericos === 'function') {
+      return emojisNumericos(String(num));
     }
+    return String(num).replace(/\d/g, d => d + '\uFE0F\u20E3');
+  }
+
+  // Función que calcula todos los totales en tiempo real
+  function calcularEstadisticasTreeLinks() {
+    const pantallas = document.querySelectorAll('.pantalla-interna');
+    let totalInternos = 0;
+    const desglose = [];
+
+    pantallas.forEach(pantalla => {
+      const enlaces = pantalla.querySelectorAll('a.boton-interno').length;
+      const tituloEl = pantalla.querySelector('.titulo-pantalla');
+      totalInternos += enlaces;
+
+      if (tituloEl) {
+        const nombreEs = tituloEl.getAttribute('data-es') || tituloEl.textContent.trim();
+        const nombreEn = tituloEl.getAttribute('data-en') || nombreEs;
+        desglose.push({ id: pantalla.id, es: nombreEs, en: nombreEn, cantidad: enlaces });
+      }
+    });
+
+    const enlacesContacto = document.querySelectorAll('.fila-contacto a').length;
+    return {
+      totalGeneral: totalInternos + enlacesContacto,
+      totalInternos: totalInternos,
+      desglose: desglose
+    };
+  }
+
+  document.addEventListener("DOMContentLoaded", function() {
+    const stats = calcularEstadisticasTreeLinks();
+
+    // 1. Actualizar el contador principal entre Teléfono y Correo
+    const contadorEl = document.getElementById('contador-enlaces-total');
+    if (contadorEl) {
+      contadorEl.textContent = aEmojis(stats.totalGeneral);
+    }
+
+    // 2. Crear y colocar el contador individual debajo del título de cada una de las 14 pantallas
+    stats.desglose.forEach(sec => {
+      const pantalla = document.getElementById(sec.id);
+      const tituloEl = pantalla ? pantalla.querySelector('.titulo-pantalla') : null;
+      
+      if (tituloEl && !pantalla.querySelector('.contador-seccion-interna')) {
+        const badge = document.createElement('div');
+        badge.className = 'contador-seccion-interna';
+        badge.style.cssText = 'background-color: #FF4200; border: 2px solid #00FF16; border-radius: 7px; padding: 5px 14px; margin: -18px auto 20px auto; width: fit-content; text-align: center; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; align-items: center; gap: 2px;';
+        
+        const esIngles = (typeof idiomaActual !== 'undefined' && idiomaActual === 'en');
+        badge.innerHTML = `
+          <span style="font-size: 18px; font-weight: bold; color: #FFE000; line-height: 1.2;">${aEmojis(sec.cantidad)}</span>
+          <span style="font-size: 11px; font-weight: bold; color: #FFE000;" data-es="Enlaces" data-en="Links">${esIngles ? 'Links' : 'Enlaces'}</span>
+        `;
+        
+        // Insertar justo después del título h2
+        tituloEl.insertAdjacentElement('afterend', badge);
+      }
+    });
   });
 </script>
 
