@@ -3406,13 +3406,13 @@ footer.rectangulo-frase {
 </div>
 
 <!-- Cuadro amarillo de Frase Diaria con Imagen Panorámica -->
-<div id="caja-frase-diaria" style="background-color: #FFE000; border: 2px solid #00FF16; border-radius: 14px; padding: 12px 14px; margin: 16px auto; max-width: 400px; text-align: center; box-shadow: 0 4px 7px rgba(0,0,0,0.25); display: flex; flex-direction: column; align-items: center; gap: 10px;">
+<div id="caja-frase-diaria" style="background-color: #FFE000; border: 2px solid #00FF16; border-radius: 14px; padding: 12px 14px; margin: 16px auto; width: 90%; max-width: 340px; box-sizing: border-box; text-align: center; box-shadow: 0 4px 7px rgba(0,0,0,0.25); display: flex; flex-direction: column; align-items: center; gap: 10px;">
   
   <span id="frase-diaria-treelinks" style="font-size: 16px; font-weight: bold; color: #FF4200; line-height: 1.3;">
     Cargando frase...
   </span>
 
-  <img id="imagen-frase-diaria" src="" alt="Frase del día" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; border: 2px solid #FF4200; display: block;">
+  <img id="imagen-frase-diaria" src="" alt="Frase del día" aria-hidden="true" draggable="false" oncontextmenu="return false;" style="width: 100%; height: 85px; object-fit: cover; border-radius: 8px; border: 2px solid #FF4200; display: block; user-select: none; -webkit-user-drag: none;">
 
 </div>
 
@@ -3547,42 +3547,42 @@ footer.rectangulo-frase {
   actualizarReloj();   // 👈 luego arranca el reloj
   setInterval(actualizarReloj, 1000);
 
-    // 💬 FRASE DIARIA BILINGÜE + IMAGEN PANORÁMICA (Cambia automáticamente cada día)
+  // 💬 FRASE DIARIA BILINGÜE + IMAGEN PANORÁMICA (Cambia automáticamente cada día)
   const frasesDiarias = [
     {
       es: "Cada nuevo día es una oportunidad para empezar con fe y alegría",
       en: "Every new day is an opportunity to start with faith and joy",
-      img: "https://unsplash.com"
+      img: "frase1.jpg"
     },
     {
       es: "Los grandes logros comienzan con pequeños pasos constantes",
       en: "Great achievements begin with small, consistent steps",
-      img: "https://unsplash.com"
+      img: "frase2.jpg"
     },
     {
       es: "Mantén tu mente enfocada y tu corazón tranquilo",
       en: "Keep your mind focused and your heart peaceful",
-      img: "https://unsplash.com"
+      img: "frase3.jpg"
     },
     {
       es: "La creatividad y el esfuerzo siempre dejan huella",
       en: "Creativity and effort always leave a mark",
-      img: "https://unsplash.com"
+      img: "frase4.jpg"
     },
     {
       es: "Agradece lo que tienes hoy mientras construyes tu mañana",
       en: "Be grateful for what you have today while building your tomorrow",
-      img: "https://unsplash.com"
+      img: "frase5.jpg"
     },
     {
       es: "Tu dedicación de hoy es el éxito que celebrarás mañana",
       en: "Your dedication today is the success you will celebrate tomorrow",
-      img: "https://unsplash.com"
+      img: "frase6.jpg"
     },
     {
       es: "Disfruta la calma, recarga energías y sigue adelante",
       en: "Enjoy the calm, recharge your energy, and keep moving forward",
-      img: "https://unsplash.com"
+      img: "frase7.jpg"
     }
   ];
 
