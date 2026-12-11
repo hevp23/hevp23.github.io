@@ -4180,6 +4180,21 @@ function pintarClima() {
 
   actualizarMediaSession(); // Para que la primera canción ya tenga su ficha lista
         </script>
+    <script>
+        // Agregar emoji 📖 al final del versículo diario automáticamente
+function decorarVersiculoConBiblia() {
+  // Busca el párrafo o span del versículo dentro de Comunidad (ajusta el ID si es distinto, ej. #versiculo-texto)
+  const posiblesVersiculos = document.querySelectorAll('#pantalla-comunidad p, #versiculo-texto, .versiculo-texto');
+  posiblesVersiculos.forEach(el => {
+    const texto = el.textContent.trim();
+    // Verifica que sea el texto del versículo (y no la cita bíblica que es un enlace <a>)
+    if (texto.length > 15 && !el.querySelector('a') && !texto.endsWith('📖')) {
+      el.textContent = texto + ' 📖';
+    }
+  });
+}
+decorarVersiculoConBiblia();
+    </script>
 <script>
 /* ✅ BLOQUEO UNIVERSAL DE IMÁGENES - Compatible con TODOS los navegadores (Edge, Chrome, Firefox, Safari, iOS, Android) */
 (() => {
@@ -4966,6 +4981,29 @@ function agregarMensaje(texto, tipo) {
       return esIngles
         ? `TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.`
         : `TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.`;
+    
+        // Preguntar cuántos enlaces hay en una sección específica (ej. "¿cuántos enlaces hay en Juegos?")
+    if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || /(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q)) {
+      const stats = typeof calcularEstadisticasTreeLinks === 'function'
+        ? calcularEstadisticasTreeLinks()
+        : { desglose: [] };
+
+      // Normaliza acentos para comparar fácil
+      const qLimpia = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      const seccionEncontrada = stats.desglose.find(s => {
+        const esLimpio = s.es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const enLimpio = s.en.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return qLimpia.includes(esLimpio) || qLimpia.includes(enLimpio);
+      });
+
+      if (seccionEncontrada) {
+        ultimoTema = 'estadisticas_seccion';
+        const nombre = esIngles ? seccionEncontrada.en : seccionEncontrada.es;
+        return esIngles
+          ? `The "${nombre}" section currently has ${seccionEncontrada.cantidad} links.`
+          : `La sección "${nombre}" cuenta actualmente con ${seccionEncontrada.cantidad} enlaces.`;
+      }
     }
 
     // 2️⃣ DESPUÉS va el bloque del buscador
@@ -5210,7 +5248,29 @@ function agregarMensaje(texto, tipo) {
     });
   });
 </script>
+<script>
+      // === PROTECCIÓN ANTI-F12 Y ANTI-INSPECCIÓN ===
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
 
+  document.addEventListener('keydown', function(e) {
+    // Bloquear F12
+    if (e.key === 'F12' || e.keyCode === 123) {
+      e.preventDefault();
+      return false;
+    }
+    // Bloquear Ctrl+Shift+I / J / C (Inspeccionar / Consola / Selector) y Cmd+Option+I en Mac
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
+      e.preventDefault();
+      return false;
+    }
+    // Bloquear Ctrl+U (Ver código fuente) y Ctrl+S (Guardar página)
+    if ((e.ctrlKey || e.metaKey) && ['U', 'u', 'S', 's'].includes(e.key)) {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
 <!--Aquí termina SCRIPT 🏁-->
 
         <!--Pantallas Internas ✝️ 🌐 🖼 💬 🤖 🎮 🗺 👥️ 📚 ⚽️ 📶 💼 💰 ⭐️-->
