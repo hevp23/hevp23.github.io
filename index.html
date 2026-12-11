@@ -3263,7 +3263,8 @@ footer.rectangulo-frase {
   </div>
 
 <!-- === FILA SEPARADA: Teléfono / Correo centrados === -->
-<div class="fila-contacto" style="display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; max-width: 400px !important; margin: 14px auto 12px auto !important; gap: 160px !important;" aria-hidden="true">
+<!-- === FILA SEPARADA: Teléfono / Contador / Correo centrados === -->
+<div class="fila-contacto" style="display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; max-width: 400px !important; margin: 14px auto 12px auto !important; gap: 22px !important;" aria-hidden="true">
 
   <!-- Teléfono -->
   <div class="icono-red-con-nombre">
@@ -3273,6 +3274,12 @@ footer.rectangulo-frase {
       </svg>
     </a>
     <span class="nombre-red" data-es="Teléfono" data-en="Phone">Teléfono</span>
+  </div>
+
+  <!-- Cuadrito Contador de Enlaces -->
+  <div style="background-color: #FF4200; border: 2px solid #00FF16; border-radius: 12px; padding: 6px 14px; text-align: center; box-shadow: 0 4px 7px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 95px;">
+    <span style="font-size: 10px; font-weight: bold; color: #FFE000; text-transform: uppercase; letter-spacing: 0.5px;" data-es="Enlaces" data-en="Links">Enlaces</span>
+    <span id="contador-enlaces-total" style="font-size: 20px; font-weight: 900; color: #FFE000; line-height: 1.1;">0</span>
   </div>
 
   <!-- Correo -->
@@ -5113,6 +5120,18 @@ function agregarMensaje(texto, tipo) {
 
   window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual : 'es');
 })();
+</script>
+    
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Selecciona únicamente los enlaces dentro de las 14 pantallas internas
+    const enlacesInternos = document.querySelectorAll('.pantalla-interna a.boton-interno');
+    const contadorEl = document.getElementById('contador-enlaces-total');
+    
+    if (contadorEl) {
+      contadorEl.textContent = enlacesInternos.length;
+    }
+  });
 </script>
 
 <!--Aquí termina SCRIPT 🏁-->
