@@ -3176,6 +3176,12 @@ footer.rectangulo-frase {
         data-en="How many links are there in total on TreeLinks?">
         ¿Cuántos enlaces hay en total en TreeLinks?
       </button>
+
+       <button type="button" class="sugerencia-billy"
+        data-es="¿Cómo puedo cambiar el idioma en TreeLinks?"
+        data-en="How can I change the language on TreeLinks?">
+        ¿Cómo puedo cambiar el idioma en TreeLinks?
+      </button>
     </div>
   </div>
 
@@ -4941,16 +4947,24 @@ function agregarMensaje(texto, tipo) {
   conversacion.scrollTop = conversacion.scrollHeight;
     }
 
-  function responder(pregunta) {
+function responder(pregunta) {
     const q = normalizar(pregunta);
-    const escribioEnIngles = /\b(hello|hi|hey|good morning|good afternoon|how|many|links|what|where|who|total|in|community|social|games|technology|search|find|hector|help)\b/.test(q);
+    const escribioEnIngles = /\b(hello|hi|hey|good morning|good afternoon|how|many|links|what|where|who|total|in|community|social|games|technology|search|find|hector|help|change|language|english|spanish|translate)\b/.test(q);
     const esIngles = idioma() === 'en' || escribioEnIngles;
 
-        if (/^(hola|hey|buenas|hello|hi|good morning|good afternoon)/.test(q)) {
+    if (/^(hola|hey|buenas|hello|hi|good morning|good afternoon)/.test(q)) {
       ultimoTema = 'saludo';
       return esIngles
         ? 'Hello! I am Billy, the TreeLinks assistant. How can I help you?'
         : '¡Hola! Soy Billy, el asistente de TreeLinks. ¿En qué te puedo ayudar?';
+    }
+
+    // Cambio de idioma
+    if (/idioma|lenguaje|traducir|traductor|ingles|espanol|language|translate|translator|english|spanish/.test(q)) {
+      ultimoTema = 'idioma';
+      return esIngles
+        ? 'You can change the language between Spanish and English by tapping the translator button located at the top of the main TreeLinks screen.'
+        : 'Podés cambiar el idioma entre español e inglés tocando el botón traductor ubicado en la parte superior de la pantalla principal de TreeLinks.';
     }
 
     // 1️⃣ PRIMERO: Preguntar cuántos enlaces hay en una sección específica (ej. "¿cuántos enlaces hay en Comunidad?")
