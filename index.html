@@ -5298,10 +5298,11 @@ function responder(pregunta) {
         tituloEl.insertAdjacentElement('afterend', badge);
       }
     });
-          // 3. Vigila el cuadro del versículo en Comunidad y siempre le agrega 📖 al final
+    // 3. Vigila el cuadro del versículo en Comunidad: agrega 📖 al texto y la versión a la cita
     const pantallaComunidad = document.getElementById('comunidad') || document.getElementById('pantalla-comunidad');
     if (pantallaComunidad) {
       const agregarBiblia = () => {
+        // Agrega 📖 al final del texto del versículo
         const elementos = pantallaComunidad.querySelectorAll('p, div, span');
         elementos.forEach(el => {
           if (el.children.length === 0) {
@@ -5309,6 +5310,17 @@ function responder(pregunta) {
             if (txt.length > 25 && !txt.endsWith('📖') && !el.closest('a')) {
               el.textContent = txt + ' 📖';
             }
+          }
+        });
+
+        // Agrega la versión bíblica al enlace de la cita (ej. "1 Juan 4:7 (Reina Valera 1960)")
+        const citas = pantallaComunidad.querySelectorAll('a:not(.boton-interno)');
+        citas.forEach(cita => {
+          const txtCita = cita.textContent.trim();
+          if (txtCita.length > 2 && !txtCita.includes('(')) {
+            const esIngles = (typeof idiomaActual !== 'undefined' && idiomaActual === 'en') || document.documentElement.lang === 'en';
+            const version = esIngles ? ' (King James Version)' : ' (Reina Valera 1960)';
+            cita.textContent = txtCita + version;
           }
         });
       };
