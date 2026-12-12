@@ -3033,7 +3033,20 @@ html, body, .pantalla-interna {
 img, a, div, button {
   touch-action: pan-y !important;
 }
+/* === DESBLOQUEAR SCROLL ENCIMA DE LA PORTADA SIN QUITAR PROTECCIÓN === */
+.portada, .banner, .cover, #portada, .contenedor-portada, header img, .portada img {
+  touch-action: pan-y !important;
+  -webkit-user-drag: none !important;
+  user-select: none !important;
+}
 
+@media (min-width: 900px) and (orientation: landscape) {
+  html, body {
+    overflow-y: auto !important;
+    touch-action: pan-y !important;
+  }
+}
+        
 </style>
 
     </style>
