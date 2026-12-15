@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Héctor Eduardo Valladares Pérez - @hevp23 - TreeLinks</title>
 
+        <!-- Escudo Principal de Dominio -->
+    <script>
+      (function () {
+        var allowedHost = "hevp23.github.io";
+        if (window.top !== window.self) {
+          try { window.top.location.href = "https://" + allowedHost + "/"; } catch (e) { document.documentElement.innerHTML = ""; }
+        }
+        var currentHost = window.location.hostname;
+        var isLocalFile = window.location.protocol === "file:";
+        if (!isLocalFile && currentHost !== allowedHost) {
+          window.location.replace("https://" + allowedHost + "/");
+        }
+      })();
+    </script>
+
     <!--Monitoreo de Sentry-->
     <script
   src="https://js.sentry-cdn.com/77daa71047fb161b177cc42eb4af5437.min.js"
@@ -5349,30 +5364,6 @@ function responder(pregunta) {
       return false;
     }
   });
-</script>
-<script>
-  (function () {
-    const allowedHost = "hevp23.github.io";
-
-    // 1. Evitar que cargue dentro de un iframe
-    if (window.top !== window.self) {
-      try {
-        window.top.location.href = "https://" + allowedHost + "/";
-      } catch (e) {
-        document.body.innerHTML = "";
-      }
-    }
-
-    // 2. Verificar que el dominio sea hevp23.github.io (si no está en local probando)
-    const currentHost = window.location.hostname;
-    const isLocalFile = window.location.protocol === "file:";
-
-    if (!isLocalFile && currentHost !== allowedHost) {
-      document.body.innerHTML =
-        "<p style='font-family:sans-serif;padding:20px;'>Este sitio pertenece oficialmente a https://hevp23.github.io</p>";
-      window.location.replace("https://" + allowedHost + "/");
-    }
-  })();
 </script>
 <!--Aquí termina SCRIPT 🏁-->
 
