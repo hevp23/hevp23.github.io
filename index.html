@@ -4669,7 +4669,8 @@ function agregarMensaje(texto, tipo) {
 
 function responder(pregunta) {
     const q = normalizar(pregunta);
-    const escribioEnIngles = /\b(hello|hi|hey|good morning|good afternoon|how|many|links|what|where|who|total|in|community|social|games|technology|search|find|hector|help|change|language|english|spanish|translate)\b/.test(q);
+    const escribioEnEspanol = /\b(hola|buenas|cuantos|cuantas|enlaces|como|que|donde|quien|ayuda|cambiar|idioma|espanol|ingles|traducir|buscador|herramientas)\b/.test(q);
+    const escribioEnIngles = !escribioEnEspanol && /\b(hello|hi|hey|good morning|good afternoon|how|many|links|what|where|who|community|social|games|technology|search|find|help|change|language|english|spanish|translate)\b/.test(q);
     const esIngles = idioma() === 'en' || escribioEnIngles;
 
     if (/^(hola|hey|buenas|hello|hi|good morning|good afternoon)/.test(q)) {
