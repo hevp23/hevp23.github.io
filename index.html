@@ -4657,7 +4657,7 @@ document.addEventListener("DOMContentLoaded", function() {
       { es: '¿Dónde puedo enviar mensajes anónimos?', en: 'Where can I send anonymous messages?' },
       { es: '¿Qué otros asistentes de IA hay en TreeLinks?', en: 'What other AI assistants are on TreeLinks?' },
       { es: '¿Dónde puedo ver el portafolio de Héctor?', en: 'Where can I see Héctor’s portfolio?' },
-      { es: '¿Qué es Kairós26?', en: 'What is Kairós26?' },
+      { es: '¿Cómo funciona el reloj de 7 segmentos y el mini reloj?', en: 'How do the 7-segment clock and mini clock work?' },
       { es: '¿Cuántas canciones tiene el reproductor?', en: 'How many songs does the music player have?' }
     ],
     [
@@ -4802,7 +4802,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     // Creador / Autor / Sobre Héctor
-if (/quien creo|creador|autor|hector|valladares|hevp23|who created|creator|author|who made|about hector/.test(q)) {
+if (/quien creo|creador|autor|hector eduardo valladares perez|hevp23|who created|creator|author|who made|about hector eduardo valladares perez|hevp23/.test(q)) {
 ultimoTema = 'creador';
 return esIngles
 ? 'TreeLinks was created and hand-coded in 2026 by Héctor Eduardo Valladares Pérez (@hevp23) from El Salvador.'
@@ -4823,6 +4823,14 @@ ultimoTema = 'dispositivos';
 return esIngles
 ? 'Yes! TreeLinks is designed to adapt automatically to phones (portrait and landscape), tablets, and desktop computers.'
 : '¡Sí! TreeLinks está diseñado para adaptarse automáticamente a teléfonos celulares (en vertical y horizontal), tablets y computadoras de escritorio.';
+    }
+
+// Reloj de 7 segmentos y mini reloj analógico
+if (/7 segmentos|siete segmentos|mini reloj|analogico|agujas|7-segment|seven-segment|mini clock|analog/.test(q)) {
+ultimoTema = 'reloj_detalle';
+return esIngles
+? 'TreeLinks combines a live 7-segment digital clock with an analog mini-clock with moving hands right next to the current date, location, and weather.'
+: 'TreeLinks combina un reloj digital de 7 segmentos en vivo con un mini reloj analógico de agujas en movimiento, junto a la fecha actual, tu ubicación y el clima.';
     }
       
     // Código QR
