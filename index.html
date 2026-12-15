@@ -4844,53 +4844,52 @@ return esIngles
     }
 
     // Sección con más enlaces
-if (/seccion con mas|mas enlaces|mayor cantidad|most links|largest section|biggest section/.test(q)) {
-ultimoTema = 'mas_enlaces';
-const stats = typeof calcularEstadisticasTreeLinks === 'function' ? calcularEstadisticasTreeLinks() : { desglose: [] };
-if (stats.desglose.length > 0) {
-const mayor = [...stats.desglose].sort((a, b) => b.cantidad - a.cantidad)[0];
-const nombre = esIngles ? mayor.en : mayor.es;
-return esIngles
-? The section with the most links is "${nombre}", which currently has ${mayor.cantidad} links.
-: La sección con más enlaces es "${nombre}", que cuenta actualmente con ${mayor.cantidad} enlaces.;
-}
+    if (/seccion con mas|mas enlaces|mayor cantidad|most links|largest section|biggest section/.test(q)) {
+      ultimoTema = 'mas_enlaces';
+      const stats = typeof calcularEstadisticasTreeLinks === 'function' ? calcularEstadisticasTreeLinks() : { desglose: [] };
+      if (stats.desglose.length > 0) {
+        const mayor = [...stats.desglose].sort((a, b) => b.cantidad - a.cantidad)[0];
+        const nombre = esIngles ? mayor.en : mayor.es;
+        return esIngles
+          ? 'The section with the most links is "' + nombre + '", which currently has ' + mayor.cantidad + ' links.'
+          : 'La sección con más enlaces es "' + nombre + '", que cuenta actualmente con ' + mayor.cantidad + ' enlaces.';
+      }
     }
 
-    
-// 1️⃣ Preguntar cuántos enlaces hay en una sección específica
-if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || (/(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q))) {
-const stats = typeof calcularEstadisticasTreeLinks === 'function'
-? calcularEstadisticasTreeLinks()
-: { desglose: [] };
-const qLimpia = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const seccionEncontrada = stats.desglose.find(s => {
-const esLimpio = s.es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const enLimpio = s.en.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-return qLimpia.includes(esLimpio) || qLimpia.includes(enLimpio);
-});
-if (seccionEncontrada) {
-ultimoTema = 'estadisticas_seccion';
-const nombre = esIngles ? seccionEncontrada.en : seccionEncontrada.es;
-return esIngles
-? The "${nombre}" section currently has ${seccionEncontrada.cantidad} links.
-: La sección "${nombre}" cuenta actualmente con ${seccionEncontrada.cantidad} enlaces.;
-}
+    // 1️⃣ Preguntar cuántos enlaces hay en una sección específica
+    if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || (/(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q))) {
+      const stats = typeof calcularEstadisticasTreeLinks === 'function'
+        ? calcularEstadisticasTreeLinks()
+        : { desglose: [] };
+      const qLimpia = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const seccionEncontrada = stats.desglose.find(s => {
+        const esLimpio = s.es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const enLimpio = s.en.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return qLimpia.includes(esLimpio) || qLimpia.includes(enLimpio);
+      });
+      if (seccionEncontrada) {
+        ultimoTema = 'estadisticas_seccion';
+        const nombre = esIngles ? seccionEncontrada.en : seccionEncontrada.es;
+        return esIngles
+          ? 'The "' + nombre + '" section currently has ' + seccionEncontrada.cantidad + ' links.'
+          : 'La sección "' + nombre + '" cuenta actualmente con ' + seccionEncontrada.cantidad + ' enlaces.';
+      }
     }
 
-// 2️⃣ Preguntar por el total general de TreeLinks
-if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
-ultimoTema = 'estadisticas';
-const stats = typeof calcularEstadisticasTreeLinks === 'function'
-? calcularEstadisticasTreeLinks()
-: { totalGeneral: 386, desglose: [] };
+    // 2️⃣ Preguntar por el total general de TreeLinks
+    if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
+      ultimoTema = 'estadisticas';
+      const stats = typeof calcularEstadisticasTreeLinks === 'function'
+        ? calcularEstadisticasTreeLinks()
+        : { totalGeneral: 386, desglose: [] };
 
       const listaCategorias = stats.desglose
-.map(s => ${esIngles ? s.en : s.es}: ${s.cantidad})
-.join(' · ');
+        .map(s => (esIngles ? s.en : s.es) + ': ' + s.cantidad)
+        .join(' · ');
 
       return esIngles
-? TreeLinks currently has a total of ${stats.totalGeneral} links (including Phone and Email). Breakdown by section: ${listaCategorias}.
-: TreeLinks cuenta actualmente con un total de ${stats.totalGeneral} enlaces (incluyendo Teléfono y Correo). Desglose por sección: ${listaCategorias}.;
+        ? 'TreeLinks currently has a total of ' + stats.totalGeneral + ' links (including Phone and Email). Breakdown by section: ' + listaCategorias + '.'
+        : 'TreeLinks cuenta actualmente con un total de ' + stats.totalGeneral + ' enlaces (incluyendo Teléfono y Correo). Desglose por sección: ' + listaCategorias + '.';
     }
     
 // Cuántas secciones hay
