@@ -4443,55 +4443,6 @@ document.addEventListener('visibilitychange', function() {
   });
 </script>
 
-<!-- Copiá esto justo antes del cierre de </body> -->
-<script>
-  // 1. Bloquear clic derecho universalmente
-  document.addEventListener('contextmenu', (e) => e.preventDefault(), false);
-
-  // 2. Bloquear atajos de teclado para todos los navegadores y SO
-  document.addEventListener('keydown', (e) => {
-    const key = e.key.toLowerCase();
-    const isCmdOrCtrl = e.ctrlKey || e.metaKey; // e.metaKey cubre la tecla Command en Mac/Safari
-
-    // F12 (DevTools en Chrome, Edge, Firefox, Opera, etc.)
-    if (e.key === 'F12') {
-      e.preventDefault();
-      return false;
-    }
-
-    // Ctrl+Shift+I / Cmd+Option+I (Inspector)
-    // Ctrl+Shift+J / Cmd+Option+J (Consola)
-    // Ctrl+Shift+C / Cmd+Option+C (Inspeccionar elemento)
-    // Ctrl+Shift+K (Consola de Firefox)
-    // Ctrl+Shift+E (Red en Firefox/Edge)
-    if ((isCmdOrCtrl && e.shiftKey && ['i', 'j', 'c', 'k', 'e'].includes(key)) ||
-        (e.metaKey && e.altKey && ['i', 'j', 'c'].includes(key))) {
-      e.preventDefault();
-      return false;
-    }
-
-    // Ctrl+U / Cmd+Option+U (Ver código fuente)
-    // Ctrl+S / Cmd+S (Guardar página)
-    if ((isCmdOrCtrl && ['u', 's'].includes(key)) ||
-        (e.metaKey && e.altKey && key === 'u')) {
-      e.preventDefault();
-      return false;
-    }
-  }, false);
-
-  // 3. Bloquear arrastre de archivos (imágenes, audios, etc.)
-  document.addEventListener('dragstart', (e) => e.preventDefault(), false);
-
-  // 4. Congelar DevTools mediante el debugger (funciona en motores Chromium, Gecko y WebKit)
-  setInterval(() => {
-    const start = performance.now();
-    debugger;
-    if (performance.now() - start > 100) {
-      console.clear();
-    }
-  }, 1000);
-</script>
-
     <script>
         // Función para cambiar el idioma del versículo diario
 function cargarVersiculo(idioma) {
@@ -4544,27 +4495,6 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 });
 // ================================================================
-</script>
-
-<script>
-    // Desactiva el menú contextual en todo el sitio web
-document.addEventListener('contextmenu', function(event) {
-    event.preventDefault();
-});
-</script>
-
-<script>
-    // Desactiva el menú contextual (clic derecho en PC y toque largo en móviles)
-document.addEventListener('contextmenu', function(event) {
-    event.preventDefault();
-});
-
-// Refuerzo opcional para evitar el comportamiento por defecto en toques largos
-document.addEventListener('touchstart', function(event) {
-    if (event.touches.length > 1) {
-        event.preventDefault(); // Evita gestos de varios dedos si lo deseas
-    }
-}, { passive: false });
 </script>
 
 <script>
@@ -5086,28 +5016,51 @@ function responder(pregunta) {
     }
   });
 </script>
+
 <script>
-      // === PROTECCIÓN ANTI-F12 Y ANTI-INSPECCIÓN ===
-  document.addEventListener('contextmenu', e => e.preventDefault());
-  document.addEventListener('dragstart', e => e.preventDefault());
+(function(){
+  var sel = 'img, picture, .portada, .portada-img, .logo-web, .logo-web-indep, .contenedor-avatar img, .boton-enlace img, .icono-enlace, .icono-boton-interno';
+  function esImg(el) { return el instanceof Element && Boolean(el.closest(sel)); }
+
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    return false;
+  }, true);
+
+  document.addEventListener('dragstart', function(e) {
+    if (esImg(e.target)) { e.preventDefault(); return false; }
+  }, true);
+
+  document.addEventListener('selectstart', function(e) {
+    if (esImg(e.target)) { e.preventDefault(); return false; }
+  }, true);
 
   document.addEventListener('keydown', function(e) {
-    // Bloquear F12
-    if (e.key === 'F12' || e.keyCode === 123) {
-      e.preventDefault();
-      return false;
+    var k = (e.key || '').toLowerCase();
+    var ctrl = e.ctrlKey || e.metaKey;
+    if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+    if (ctrl && e.shiftKey && ['i', 'j', 'c', 'k', 'e'].indexOf(k) !== -1) { e.preventDefault(); return false; }
+    if (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].indexOf(k) !== -1) { e.preventDefault(); return false; }
+    if (ctrl && ['u', 's'].indexOf(k) !== -1) { e.preventDefault(); return false; }
+    if ((e.shiftKey && k === 'f10') || k === 'contextmenu' || k === 'menu') {
+      if (esImg(e.target || document.activeElement)) { e.preventDefault(); return false; }
     }
-    // Bloquear Ctrl+Shift+I / J / C (Inspeccionar / Consola / Selector) y Cmd+Option+I en Mac
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].includes(e.key)) {
-      e.preventDefault();
-      return false;
+  }, true);
+
+  function marcar(raiz) {
+    if (raiz && raiz.querySelectorAll) {
+      raiz.querySelectorAll('img, picture').forEach(function(img) { img.setAttribute('draggable', 'false'); });
     }
-    // Bloquear Ctrl+U (Ver código fuente) y Ctrl+S (Guardar página)
-    if ((e.ctrlKey || e.metaKey) && ['U', 'u', 'S', 's'].includes(e.key)) {
-      e.preventDefault();
-      return false;
-    }
-  });
+  }
+  marcar(document);
+  if (document.body) {
+    new MutationObserver(function(muts) {
+      muts.forEach(function(m) {
+        m.addedNodes.forEach(function(n) { if (n.nodeType === 1) marcar(n); });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+})();
 </script>
 <!--Aquí termina SCRIPT 🏁-->
 
