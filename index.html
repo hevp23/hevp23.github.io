@@ -3060,6 +3060,17 @@ img, a, div, button {
 #imagen-frase-diaria {
   touch-action: pan-y !important;
 }
+/* === Minificar index.html === */
+.no-select-protect {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.no-select-protect img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
         
 </style>
 
@@ -5354,6 +5365,30 @@ function responder(pregunta) {
       return false;
     }
   });
+</script>
+<script>
+  (function () {
+    const allowedHost = "hevp23.github.io";
+
+    // 1. Evitar que cargue dentro de un iframe
+    if (window.top !== window.self) {
+      try {
+        window.top.location.href = "https://" + allowedHost + "/";
+      } catch (e) {
+        document.body.innerHTML = "";
+      }
+    }
+
+    // 2. Verificar que el dominio sea hevp23.github.io (si no está en local probando)
+    const currentHost = window.location.hostname;
+    const isLocalFile = window.location.protocol === "file:";
+
+    if (!isLocalFile && currentHost !== allowedHost) {
+      document.body.innerHTML =
+        "<p style='font-family:sans-serif;padding:20px;'>Este sitio pertenece oficialmente a https://hevp23.github.io</p>";
+      window.location.replace("https://" + allowedHost + "/");
+    }
+  })();
 </script>
 <!--Aquí termina SCRIPT 🏁-->
 
