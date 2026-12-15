@@ -4680,6 +4680,21 @@ document.addEventListener("DOMContentLoaded", function() {
     return idiomaBilly;
   }
 
+  // Crear barra de navegación manual ⬅️ 1 / 7 ➡️ debajo de las sugerencias
+  let barraCarrusel = null;
+  if (contenedorSugerencias) {
+    barraCarrusel = document.createElement('div');
+    barraCarrusel.className = 'controles-carrusel-billy';
+    barraCarrusel.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;';
+    contenedorSugerencias.insertAdjacentElement('afterend', barraCarrusel);
+  }
+
+  function cambiarBloqueSugerencias(direccion) {
+    const total = gruposSugerencias.length;
+    indiceGrupoSugerencias = (indiceGrupoSugerencias + direccion + total) % total;
+    renderizarGrupoSugerencias(true);
+  }
+
   function renderizarGrupoSugerencias(animar = false) {
     if (!contenedorSugerencias || contenedorSugerencias.style.display === 'none') return;
 
@@ -4700,38 +4715,32 @@ document.addEventListener("DOMContentLoaded", function() {
         });
         contenedorSugerencias.appendChild(btn);
       });
+
+      if (barraCarrusel) {
+        const numActual = (indiceGrupoSugerencias % gruposSugerencias.length) + 1;
+        const total = gruposSugerencias.length;
+        const estiloBtn = 'width:34px;height:34px;border-radius:50%;border:2px solid #00FF16;background:#FFE000;color:#FF4200;font-size:16px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+        barraCarrusel.innerHTML =
+          '<button type="button" id="billy-prev-sug" aria-label="' + (esIngles ? 'Previous questions' : 'Preguntas anteriores') + '" style="' + estiloBtn + '">⬅️</button>' +
+          '<span style="color:#FFE000;font-weight:bold;font-size:13px;background:#FF4200;border:2px solid #00FF16;padding:3px 10px;border-radius:12px;">' + numActual + ' / ' + total + '</span>' +
+          '<button type="button" id="billy-next-sug" aria-label="' + (esIngles ? 'Next questions' : 'Siguientes preguntas') + '" style="' + estiloBtn + '">➡️</button>';
+
+        document.getElementById('billy-prev-sug').addEventListener('click', function() { cambiarBloqueSugerencias(-1); });
+        document.getElementById('billy-next-sug').addEventListener('click', function() { cambiarBloqueSugerencias(1); });
+      }
     };
 
     if (animar) {
-      contenedorSugerencias.style.transition = 'opacity 0.25s ease';
+      contenedorSugerencias.style.transition = 'opacity 0.2s ease';
       contenedorSugerencias.style.opacity = '0';
       setTimeout(() => {
         actualizarBotones();
         contenedorSugerencias.style.opacity = '1';
-      }, 220);
+      }, 180);
     } else {
       contenedorSugerencias.style.opacity = '1';
       actualizarBotones();
     }
-  }
-
-  function iniciarCarruselSugerencias() {
-    if (intervaloCarrusel) clearInterval(intervaloCarrusel);
-    intervaloCarrusel = setInterval(() => {
-      if (panel.hidden || carruselPausado) return;
-      if (!contenedorSugerencias || contenedorSugerencias.style.display === 'none') return;
-      indiceGrupoSugerencias = (indiceGrupoSugerencias + 1) % gruposSugerencias.length;
-      renderizarGrupoSugerencias(true);
-    }, 3000);
-  }
-
-  if (contenedorSugerencias) {
-    contenedorSugerencias.addEventListener('mouseenter', () => { carruselPausado = true; });
-    contenedorSugerencias.addEventListener('mouseleave', () => { carruselPausado = false; });
-    contenedorSugerencias.addEventListener('touchstart', () => { carruselPausado = true; }, { passive: true });
-    contenedorSugerencias.addEventListener('touchend', () => {
-      setTimeout(() => { carruselPausado = false; }, 1500);
-    }, { passive: true });
   }
 
   function normalizar(texto) {
@@ -5125,12 +5134,12 @@ contacto: esIngles
   function procesarMensaje(texto) {
 const pregunta = texto.trim();
 if (!pregunta) return;
-if (contenedorSugerencias) {
-contenedorSugerencias.style.display = 'none';
-}
-if (intervaloCarrusel) {
-clearInterval(intervaloCarrusel);
-}
+    if (contenedorSugerencias) {
+      contenedorSugerencias.style.display = 'none';
+    }
+    if (barraCarrusel) {
+      barraCarrusel.style.display = 'none';
+    }
 agregarMensaje(pregunta, 'usuario');
 historialBilly.push({ rol: 'usuario', texto: pregunta });
 const respuesta = responder(pregunta);
@@ -5149,21 +5158,19 @@ aviso.textContent = idioma() === 'en'
 ? 'Local assistant · Conversations are not saved'
 : 'Asistente local · Las conversaciones no se guardan';
 }
-boton.addEventListener('click', function() {
-panel.hidden = false;
-boton.setAttribute('aria-expanded', 'true');
-if (contenedorSugerencias && contenedorSugerencias.style.display !== 'none') {
-renderizarGrupoSugerencias(false);
-iniciarCarruselSugerencias();
-}
-});
+  boton.addEventListener('click', function() {
+    panel.hidden = false;
+    boton.setAttribute('aria-expanded', 'true');
+    if (contenedorSugerencias && contenedorSugerencias.style.display !== 'none') {
+      renderizarGrupoSugerencias(false);
+    }
+  });
 
-function cerrarPanel() {
-panel.hidden = true;
-boton.setAttribute('aria-expanded', 'false');
-if (intervaloCarrusel) clearInterval(intervaloCarrusel);
-}
-cerrar.addEventListener('click', cerrarPanel);
+  function cerrarPanel() {
+    panel.hidden = true;
+    boton.setAttribute('aria-expanded', 'false');
+  }
+  cerrar.addEventListener('click', cerrarPanel);
 
   document.addEventListener('keydown', function(e) {
 if (e.key === 'Escape' && !panel.hidden) cerrarPanel();
