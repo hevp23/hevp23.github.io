@@ -4680,13 +4680,23 @@ document.addEventListener("DOMContentLoaded", function() {
     return idiomaBilly;
   }
 
-  // Crear barra de navegación manual ⬅️ 1 / 7 ➡️ debajo de las sugerencias
+  // Crear barra de navegación manual ⬅️ 1️⃣ / 7️⃣ ➡️ debajo de las sugerencias (en posición fija)
   let barraCarrusel = null;
   if (contenedorSugerencias) {
+    contenedorSugerencias.style.minHeight = '265px';
+    contenedorSugerencias.style.justifyContent = 'flex-start';
+
     barraCarrusel = document.createElement('div');
     barraCarrusel.className = 'controles-carrusel-billy';
-    barraCarrusel.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;';
+    barraCarrusel.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;';
     contenedorSugerencias.insertAdjacentElement('afterend', barraCarrusel);
+  }
+
+  function aEmojiNum(n) {
+    if (typeof emojisNumericos === 'function') {
+      return emojisNumericos(String(n));
+    }
+    return String(n) + '\uFE0F\u20E3';
   }
 
   function cambiarBloqueSugerencias(direccion) {
@@ -4719,10 +4729,10 @@ document.addEventListener("DOMContentLoaded", function() {
       if (barraCarrusel) {
         const numActual = (indiceGrupoSugerencias % gruposSugerencias.length) + 1;
         const total = gruposSugerencias.length;
-        const estiloBtn = 'width:34px;height:34px;border-radius:50%;border:2px solid #00FF16;background:#FFE000;color:#FF4200;font-size:16px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+        const estiloBtn = 'width:36px;height:36px;border-radius:50%;border:2px solid #FFE000;background:#00FF16;color:#FF4200;font-size:16px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;';
         barraCarrusel.innerHTML =
           '<button type="button" id="billy-prev-sug" aria-label="' + (esIngles ? 'Previous questions' : 'Preguntas anteriores') + '" style="' + estiloBtn + '">⬅️</button>' +
-          '<span style="color:#FFE000;font-weight:bold;font-size:13px;background:#FF4200;border:2px solid #00FF16;padding:3px 10px;border-radius:12px;">' + numActual + ' / ' + total + '</span>' +
+          '<span style="color:#FFE000;font-weight:bold;font-size:15px;background:#FF4200;border:2px solid #00FF16;padding:4px 12px;border-radius:12px;">' + aEmojiNum(numActual) + ' / ' + aEmojiNum(total) + '</span>' +
           '<button type="button" id="billy-next-sug" aria-label="' + (esIngles ? 'Next questions' : 'Siguientes preguntas') + '" style="' + estiloBtn + '">➡️</button>';
 
         document.getElementById('billy-prev-sug').addEventListener('click', function() { cambiarBloqueSugerencias(-1); });
