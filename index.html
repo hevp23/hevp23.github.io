@@ -4318,28 +4318,8 @@ function pintarClima() {
     passive: false
   });
 
-  // 4. Bloquear "mantener presionado" en móviles (iOS y Android)
-  let temporizadorMantenerPresionado;
-
-  document.addEventListener('touchstart', (evento) => {
-    if (esImagenProtegida(evento.target)) {
-      // Cancelar inmediatamente el comportamiento por defecto (esto es lo que hace que funcione)
-      evento.preventDefault();
-      evento.stopPropagation();
-    }
-  }, {
-    capture: true,
-    passive: false // ¡CRÍTICO! Debe ser false para poder hacer preventDefault
-  });
-
-  document.addEventListener('touchmove', (evento) => {
-    if (esImagenProtegida(evento.target)) {
-      evento.preventDefault();
-    }
-  }, {
-    capture: true,
-    passive: false
-  });
+  // 4. Permitir scroll libre sobre imágenes sin mostrar menú de descarga
+  document.addEventListener('touchmove', () => {}, { passive: true });
 
   // 5. Bloquear tecla de Menú (Shift+F10 y tecla Menú del teclado)
   document.addEventListener('keydown', (evento) => {
@@ -4469,28 +4449,8 @@ document.addEventListener('visibilitychange', function() {
     passive: false
   });
 
-  // 4. Bloquear "mantener presionado" en móviles (iOS y Android)
-  let temporizadorMantenerPresionado;
-
-  document.addEventListener('touchstart', (evento) => {
-    if (esImagenProtegida(evento.target)) {
-      // Cancelar inmediatamente el comportamiento por defecto (esto es lo que hace que funcione)
-      evento.preventDefault();
-      evento.stopPropagation();
-    }
-  }, {
-    capture: true,
-    passive: false // ¡CRÍTICO! Debe ser false para poder hacer preventDefault
-  });
-
-  document.addEventListener('touchmove', (evento) => {
-    if (esImagenProtegida(evento.target)) {
-      evento.preventDefault();
-    }
-  }, {
-    capture: true,
-    passive: false
-  });
+  // 4. Permitir scroll libre sobre imágenes sin mostrar menú de descarga
+  document.addEventListener('touchmove', () => {}, { passive: true });
 
   // 5. Bloquear tecla de Menú (Shift+F10 y tecla Menú del teclado)
   document.addEventListener('keydown', (evento) => {
