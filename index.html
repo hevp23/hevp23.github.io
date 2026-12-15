@@ -4603,7 +4603,7 @@ document.addEventListener("DOMContentLoaded", function() {
 </script>
 
 <script>
-// === BILLY AI: ASISTENTE LOCAL DE TREELINKS (CON CARRUSEL DINÁMICO Y CONOCIMIENTO AMPLIADO) ===
+// === BILLY AI: ASISTENTE LOCAL DE TREELINKS (7 BLOQUES x 3 SEGUNDOS = 21s) ===
 (function() {
   const boton = document.getElementById('boton-billy-ai');
   const panel = document.getElementById('panel-billy-ai');
@@ -4623,7 +4623,7 @@ document.addEventListener("DOMContentLoaded", function() {
   let intervaloCarrusel = null;
   let carruselPausado = false;
 
-  // 🎠 Grupos de 5 preguntas que rotan cada 5 segundos (Español e Inglés)
+  // 🎠 7 grupos de 5 preguntas que rotan cada 3 segundos (3s x 7 = 21 segundos)
   const gruposSugerencias = [
     [
       { es: '¿Cómo puedo encontrar un enlace?', en: 'How can I find a link?' },
@@ -4652,6 +4652,27 @@ document.addEventListener("DOMContentLoaded", function() {
       { es: '¿Cuántos enlaces hay en Tecnología?', en: 'How many links are there in Technology?' },
       { es: '¿Cuántos enlaces hay en Juegos?', en: 'How many links are there in Games?' },
       { es: '¿Se guardan mis conversaciones con Billy AI?', en: 'Are my conversations with Billy AI saved?' }
+    ],
+    [
+      { es: '¿Dónde puedo enviar mensajes anónimos?', en: 'Where can I send anonymous messages?' },
+      { es: '¿Qué otros asistentes de IA hay en TreeLinks?', en: 'What other AI assistants are on TreeLinks?' },
+      { es: '¿Dónde puedo ver el portafolio de Héctor?', en: 'Where can I see Héctor’s portfolio?' },
+      { es: '¿Qué es Kairós26?', en: 'What is Kairós26?' },
+      { es: '¿Cuántas canciones tiene el reproductor?', en: 'How many songs does the music player have?' }
+    ],
+    [
+      { es: '¿Qué enlaces hay en Educación?', en: 'What links are in Education?' },
+      { es: '¿Qué plataformas de Deportes están en TreeLinks?', en: 'What Sports platforms are on TreeLinks?' },
+      { es: '¿Qué aplicaciones de Mapas hay disponibles?', en: 'What Map apps are available?' },
+      { es: '¿Dónde puedo ver la galería de fotos y arte?', en: 'Where can I see the photo and art gallery?' },
+      { es: '¿Qué tiendas o plataformas hay en Economía?', en: 'What stores or platforms are in Economy?' }
+    ],
+    [
+      { es: '¿A qué servidores me puedo unir?', en: 'Which servers can I join?' },
+      { es: '¿Qué otros portales de enlaces tiene Héctor?', en: 'What other link-in-bio pages does Héctor have?' },
+      { es: '¿TreeLinks funciona en computadora y en celular?', en: 'Does TreeLinks work on both PC and mobile?' },
+      { es: '¿Por qué se llama TreeLinks?', en: 'Why is it called TreeLinks?' },
+      { es: '¿Cómo puedo buscar una aplicación específica?', en: 'How can I search for a specific app?' }
     ]
   ];
 
@@ -4682,12 +4703,12 @@ document.addEventListener("DOMContentLoaded", function() {
     };
 
     if (animar) {
-      contenedorSugerencias.style.transition = 'opacity 0.35s ease';
+      contenedorSugerencias.style.transition = 'opacity 0.25s ease';
       contenedorSugerencias.style.opacity = '0';
       setTimeout(() => {
         actualizarBotones();
         contenedorSugerencias.style.opacity = '1';
-      }, 300);
+      }, 220);
     } else {
       contenedorSugerencias.style.opacity = '1';
       actualizarBotones();
@@ -4701,7 +4722,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (!contenedorSugerencias || contenedorSugerencias.style.display === 'none') return;
       indiceGrupoSugerencias = (indiceGrupoSugerencias + 1) % gruposSugerencias.length;
       renderizarGrupoSugerencias(true);
-    }, 5000);
+    }, 3000);
   }
 
   if (contenedorSugerencias) {
@@ -4760,8 +4781,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const q = normalizar(pregunta);
 
     // Detector blindado de idioma (Español vs Inglés, incluso frases cortas)
-    const escribioEnEspanol = /\b(hola|buenas|buenos|cuantos|cuantas|enlaces|como|que|donde|quien|ayuda|cambiar|idioma|espanol|ingles|traducir|buscador|herramientas|creo|creador|codigo|versiculo|biblia|biblico|frase|musica|cancion|reloj|clima|ubicacion|secciones|contacto|contactar|sin|internet|offline|guardan|gracias|por|favor|cual|para|sirve|funciona|puedo)\b/.test(q);
-    const escribioEnIngles = !escribioEnEspanol && /\b(hello|hi|hey|good|morning|afternoon|evening|how|many|links|what|where|who|when|which|why|can|do|does|is|are|community|social|games|technology|search|find|help|change|language|english|spanish|translate|translator|creator|created|made|qr|code|share|verse|bible|daily|quote|image|music|song|player|clock|time|weather|location|sections|most|contact|phone|email|offline|internet|save|saved|conversations|thanks|thank|your|name|tools|features)\b/.test(q);
+    const escribioEnEspanol = /\b(hola|buenas|buenos|cuantos|cuantas|enlaces|como|que|donde|quien|ayuda|cambiar|idioma|espanol|ingles|traducir|buscador|herramientas|creo|creador|codigo|versiculo|biblia|biblico|frase|musica|cancion|canciones|reloj|clima|ubicacion|secciones|contacto|contactar|sin|internet|offline|guardan|gracias|por|favor|cual|para|sirve|funciona|puedo|anonimo|anonimos|portafolio|educacion|deportes|mapas|galeria|economia|servidores|portales|computadora|celular|llama|aplicacion)\b/.test(q);
+    const escribioEnIngles = !escribioEnEspanol && /\b(hello|hi|hey|good|morning|afternoon|evening|how|many|links|what|where|who|when|which|why|can|do|does|is|are|community|social|games|technology|search|find|help|change|language|english|spanish|translate|translator|creator|created|made|qr|code|share|verse|bible|daily|quote|image|music|song|songs|player|clock|time|weather|location|sections|most|contact|phone|email|offline|internet|save|saved|conversations|thanks|thank|your|name|tools|features|anonymous|portfolio|education|sports|maps|gallery|economy|servers|pages|pc|mobile|called|app)\b/.test(q);
     const esIngles = idioma() === 'en' || escribioEnIngles;
 
     // Saludos
@@ -4772,36 +4793,51 @@ document.addEventListener("DOMContentLoaded", function() {
         : '¡Hola! Soy Billy, el asistente de TreeLinks. ¿En qué te puedo ayudar hoy?';
     }
 
+    // Por qué se llama TreeLinks
+    if (/por que se llama|porque se llama|nombre treelinks|why is it called|called treelinks/.test(q)) {
+      ultimoTema = 'nombre_sitio';
+      return esIngles
+        ? 'It is called "TreeLinks" because it works like a digital tree of links, branching out into 14 organized categories so you can find all of Héctor’s profiles and projects in one place.'
+: 'Se llama "TreeLinks" porque funciona como un árbol digital de enlaces que se ramifica en 14 categorías organizadas para reunir todos los perfiles y proyectos de Héctor en un solo lugar.';
+    }
+
     // Creador / Autor / Sobre Héctor
-    if (/quien creo|creador|autor|hector|valladares|hevp23|who created|creator|author|who made|about hector/.test(q)) {
-      ultimoTema = 'creador';
-      return esIngles
-        ? 'TreeLinks was created and hand-coded in 2026 by Héctor Eduardo Valladares Pérez (@hevp23) from El Salvador.'
-        : 'TreeLinks fue creado y programado a mano en 2026 por Héctor Eduardo Valladares Pérez (@hevp23), desde El Salvador.';
+if (/quien creo|creador|autor|hector|valladares|hevp23|who created|creator|author|who made|about hector/.test(q)) {
+ultimoTema = 'creador';
+return esIngles
+? 'TreeLinks was created and hand-coded in 2026 by Héctor Eduardo Valladares Pérez (@hevp23) from El Salvador.'
+: 'TreeLinks fue creado y programado a mano en 2026 por Héctor Eduardo Valladares Pérez (@hevp23), desde El Salvador.';
+}
+      
+// Qué es TreeLinks
+if (/que es treelinks|cuando fue creado|acerca de|what is treelinks|when was it created|about treelinks/.test(q)) {
+ultimoTema = 'acerca';
+return esIngles
+? 'TreeLinks is Héctor Eduardo Valladares Pérez’s (@hevp23) personal hub created in 2026, organizing all his social networks, projects, games, tools, and profiles across 14 categories.'
+: 'TreeLinks es el portal personal de Héctor Eduardo Valladares Pérez (@hevp23), creado en 2026, donde reúne sus redes sociales, proyectos, juegos, herramientas y perfiles organizados en 14 categorías.';
     }
 
-    // Qué es TreeLinks
-    if (/que es treelinks|cuando fue creado|acerca de|what is treelinks|when was it created|about treelinks/.test(q)) {
-      ultimoTema = 'acerca';
-      return esIngles
-        ? 'TreeLinks is Héctor Eduardo Valladares Pérez’s (@hevp23) personal hub created in 2026, organizing all his social networks, projects, games, tools, and profiles across 14 categories.'
-        : 'TreeLinks es el portal personal de Héctor Eduardo Valladares Pérez (@hevp23), creado en 2026, donde reúne sus redes sociales, proyectos, juegos, herramientas y perfiles organizados en 14 categorías.';
+// Compatibilidad PC y Celular
+if (/computadora|celular|movil|dispositivo|pc|mobile|phone|desktop|responsive/.test(q) && !/telefono|numero/.test(q)) {
+ultimoTema = 'dispositivos';
+return esIngles
+? 'Yes! TreeLinks is designed to adapt automatically to phones (portrait and landscape), tablets, and desktop computers.'
+: '¡Sí! TreeLinks está diseñado para adaptarse automáticamente a teléfonos celulares (en vertical y horizontal), tablets y computadoras de escritorio.';
     }
-
+      
     // Código QR
-    if (/\bqr\b|codigo qr|escanear|compartir web|qr code|scan|share website/.test(q)) {
-      ultimoTema = 'qr';
-      return esIngles
-        ? 'At the bottom of the main screen there is a custom QR code with the TreeLinks logo. Anyone can scan it with their phone camera to open and share this website instantly.'
-        : 'En la parte inferior de la pantalla principal hay un código QR personalizado con el logo de TreeLinks. Cualquier persona puede escanearlo con la cámara de su teléfono para abrir y compartir esta web al instante.';
-    }
+if (/\bqr\b|codigo qr|escanear|compartir web|qr code|scan|share website/.test(q)) {
+ultimoTema = 'qr';
+return esIngles
+? 'At the bottom of the main screen there is a custom QR code with the TreeLinks logo. Anyone can scan it with their phone camera to open and share this website instantly.'
+: 'En la parte inferior de la pantalla principal hay un código QR personalizado con el logo de TreeLinks. Cualquier persona puede escanearlo con la cámara de su teléfono para abrir y compartir esta web al instante.';
+}
 
-    // Versículo bíblico diario
-    if (/versiculo|biblia|biblico|dailyverses|verse|bible|scripture/.test(q)) {
-      ultimoTema = 'versiculo';
-      return esIngles
-
-     ? 'Inside the "Community" section you will find the Daily Bible Verse box. It updates automatically every day and switches between Reina Valera 1960 (Spanish) and NIV/KJV (English) when you change the site language.'
+// Versículo bíblico diario
+if (/versiculo|biblia|biblico|dailyverses|verse|bible|scripture/.test(q)) {
+ultimoTema = 'versiculo';
+return esIngles
+? 'Inside the "Community" section you will find the Daily Bible Verse box. It updates automatically every day and switches between Reina Valera 1960 (Spanish) and NIV/KJV (English) when you change the site language.'
 : 'Dentro de la sección "Comunidad" se encuentra el cuadro del Versículo Bíblico Diario. Se actualiza automáticamente cada día y cambia entre Reina Valera 1960 (Español) e Inglés al usar el botón traductor.';
     }
 
@@ -4812,6 +4848,7 @@ return esIngles
 ? 'Above the QR code on the main screen there is a yellow card showing a bilingual motivational quote along with a panoramic image that rotates automatically every day.'
 : 'Arriba del código QR en la pantalla principal hay un cuadro amarillo con una frase motivacional bilingüe acompañada de una imagen panorámica que cambia automáticamente cada día.';
 }
+      
 // Reloj, clima y ubicación
 if (/reloj|hora|fecha|clima|temperatura|ubicacion|celsius|clock|time|date|weather|temperature|location/.test(q)) {
 ultimoTema = 'reloj_clima';
@@ -4820,13 +4857,14 @@ return esIngles
 : 'En la parte superior de TreeLinks hay un panel en vivo que muestra la fecha actual, un reloj digital de 7 segmentos con un mini reloj analógico, tu ciudad/país y el clima en tiempo real en grados Celsius.';
     }
 
-   // Modo sin internet / Offline / PWA
+// Modo sin internet / Offline / PWA
 if (/sin internet|sin conexion|offline|datos|service worker|pwa/.test(q)) {
 ultimoTema = 'offline';
 return esIngles
 ? 'Yes! TreeLinks includes offline support via a Service Worker, allowing you to open the interface and browse saved sections even without Wi-Fi or mobile data.'
 : '¡Sí! TreeLinks cuenta con soporte sin conexión mediante un Service Worker, lo que permite abrir la interfaz y explorar las secciones guardadas incluso sin Wi-Fi ni datos móviles.';
 }
+      
 // Privacidad / Conversaciones guardadas
 if (/guardan|privacidad|historial|saved|privacy|history|stored/.test(q)) {
 ultimoTema = 'privacidad';
@@ -4844,52 +4882,52 @@ return esIngles
     }
 
     // Sección con más enlaces
-    if (/seccion con mas|mas enlaces|mayor cantidad|most links|largest section|biggest section/.test(q)) {
-      ultimoTema = 'mas_enlaces';
-      const stats = typeof calcularEstadisticasTreeLinks === 'function' ? calcularEstadisticasTreeLinks() : { desglose: [] };
-      if (stats.desglose.length > 0) {
-        const mayor = [...stats.desglose].sort((a, b) => b.cantidad - a.cantidad)[0];
-        const nombre = esIngles ? mayor.en : mayor.es;
-        return esIngles
-          ? 'The section with the most links is "' + nombre + '", which currently has ' + mayor.cantidad + ' links.'
-          : 'La sección con más enlaces es "' + nombre + '", que cuenta actualmente con ' + mayor.cantidad + ' enlaces.';
-      }
+if (/seccion con mas|mas enlaces|mayor cantidad|most links|largest section|biggest section/.test(q)) {
+ultimoTema = 'mas_enlaces';
+const stats = typeof calcularEstadisticasTreeLinks === 'function' ? calcularEstadisticasTreeLinks() : { desglose: [] };
+if (stats.desglose.length > 0) {
+const mayor = [...stats.desglose].sort((a, b) => b.cantidad - a.cantidad)[0];
+const nombre = esIngles ? mayor.en : mayor.es;
+return esIngles
+? 'The section with the most links is "' + nombre + '", which currently has ' + mayor.cantidad + ' links.'
+: 'La sección con más enlaces es "' + nombre + '", que cuenta actualmente con ' + mayor.cantidad + ' enlaces.';
+}
     }
 
-    // 1️⃣ Preguntar cuántos enlaces hay en una sección específica
-    if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || (/(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q))) {
-      const stats = typeof calcularEstadisticasTreeLinks === 'function'
-        ? calcularEstadisticasTreeLinks()
-        : { desglose: [] };
-      const qLimpia = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-      const seccionEncontrada = stats.desglose.find(s => {
-        const esLimpio = s.es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        const enLimpio = s.en.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        return qLimpia.includes(esLimpio) || qLimpia.includes(enLimpio);
-      });
-      if (seccionEncontrada) {
-        ultimoTema = 'estadisticas_seccion';
-        const nombre = esIngles ? seccionEncontrada.en : seccionEncontrada.es;
-        return esIngles
-          ? 'The "' + nombre + '" section currently has ' + seccionEncontrada.cantidad + ' links.'
-          : 'La sección "' + nombre + '" cuenta actualmente con ' + seccionEncontrada.cantidad + ' enlaces.';
-      }
+// 1️⃣ Preguntar cuántos enlaces hay en una sección específica
+if (/(cuantos|cuantas|cantidad|total|how many).*(en|de|in)\s+/.test(q) || (/(comunidad|redes|galeria|mensajes|asistentes|juegos|mapas|servidores|educacion|deportes|tecnologia|portafolio|economia|extra|community|social|gallery|messages|assistants|games|maps|servers|education|sports|technology|portfolio|economy)/.test(q) && /(cuantos|cuantas|cantidad|total|how many|enlaces|links)/.test(q))) {
+const stats = typeof calcularEstadisticasTreeLinks === 'function'
+? calcularEstadisticasTreeLinks()
+: { desglose: [] };
+const qLimpia = q.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const seccionEncontrada = stats.desglose.find(s => {
+const esLimpio = s.es.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const enLimpio = s.en.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+return qLimpia.includes(esLimpio) || qLimpia.includes(enLimpio);
+});
+if (seccionEncontrada) {
+ultimoTema = 'estadisticas_seccion';
+const nombre = esIngles ? seccionEncontrada.en : seccionEncontrada.es;
+return esIngles
+? 'The "' + nombre + '" section currently has ' + seccionEncontrada.cantidad + ' links.'
+: 'La sección "' + nombre + '" cuenta actualmente con ' + seccionEncontrada.cantidad + ' enlaces.';
+}
     }
 
-    // 2️⃣ Preguntar por el total general de TreeLinks
-    if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
-      ultimoTema = 'estadisticas';
-      const stats = typeof calcularEstadisticasTreeLinks === 'function'
-        ? calcularEstadisticasTreeLinks()
-        : { totalGeneral: 386, desglose: [] };
+// 2️⃣ Preguntar por el total general de TreeLinks
+if (/cuantos enlaces|cuantos links|total de enlaces|how many links|total links|cantidad de enlaces/.test(q)) {
+ultimoTema = 'estadisticas';
+const stats = typeof calcularEstadisticasTreeLinks === 'function'
+? calcularEstadisticasTreeLinks()
+: { totalGeneral: 386, desglose: [] };
 
       const listaCategorias = stats.desglose
-        .map(s => (esIngles ? s.en : s.es) + ': ' + s.cantidad)
-        .join(' · ');
+.map(s => (esIngles ? s.en : s.es) + ': ' + s.cantidad)
+.join(' · ');
 
       return esIngles
-        ? 'TreeLinks currently has a total of ' + stats.totalGeneral + ' links (including Phone and Email). Breakdown by section: ' + listaCategorias + '.'
-        : 'TreeLinks cuenta actualmente con un total de ' + stats.totalGeneral + ' enlaces (incluyendo Teléfono y Correo). Desglose por sección: ' + listaCategorias + '.';
+? 'TreeLinks currently has a total of ' + stats.totalGeneral + ' links (including Phone and Email). Breakdown by section: ' + listaCategorias + '.'
+: 'TreeLinks cuenta actualmente con un total de ' + stats.totalGeneral + ' enlaces (incluyendo Teléfono y Correo). Desglose por sección: ' + listaCategorias + '.';
     }
     
 // Cuántas secciones hay
@@ -4899,17 +4937,97 @@ return esIngles
 ? 'TreeLinks is organized into 14 main sections: Community, Social Media, Gallery, Messages, Assistants, Games, Maps, Servers, Education, Sports, Technology, Portfolio, Economy, and Extra.'
 : 'TreeLinks está organizado en 14 secciones principales: Comunidad, Redes Sociales, Galería, Mensajes, Asistentes, Juegos, Mapas, Servidores, Educación, Deportes, Tecnología, Portafolio, Economía y Extra.';
     }
-    
-    // 3️⃣ TERCERO: El bloque del buscador
-    //Buscador
-if (/buscar|buscador|enlace|link|encontrar|search|find/.test(q)) {
-ultimoTema = 'buscador';
+
+// Mensajes anónimos
+if (/anonimo|anonimos|ngl|tellonym|sarahah|anonymous|confess/.test(q)) {
+ultimoTema = 'mensajes_anonimos';
 return esIngles
-? 'Use the TreeLinks search bar next to the Billy AI button. Type the name of any website or service and tap the result to open it directly.'
-: 'Podés utilizar el buscador de TreeLinks que está junto al botón de Billy AI. Escribí el nombre de cualquier sitio o servicio y tocá el resultado para abrirlo directamente.';
+? 'Open the "Messages" section on the main screen to find 16 platforms for sending anonymous messages or questions, including NGL, Tellonym, Sarahah, Secreto, and Sendit.'
+: 'Abrí la sección "Mensajes" en la pantalla principal para encontrar 16 plataformas donde podés enviar mensajes o preguntas anónimas, como NGL, Tellonym, Sarahah, Secreto y Sendit.';
+}
+      
+// Otros asistentes de IA
+if (/otros asistentes|asistentes de ia|qwhevpn25|jaime|gocho2026|other ai|ai assistants/.test(q)) {
+ultimoTema = 'asistentes_ia';
+return esIngles
+? 'Besides me (Billy AI), the "Assistants" section includes direct links to custom AI characters created by Héctor: Qwhevpn25, Jaime, and Gocho2026.'
+: 'Además de mí (Billy AI), en la sección "Asistentes" tenés acceso directo a otros personajes de IA personalizados por Héctor: Qwhevpn25, Jaime y Gocho2026.';
+    }   
+
+ // Portafolio
+if (/portafolio|trabajo|linkedin|proyectos|portfolio|work|projects/.test(q)) {
+ultimoTema = 'portafolio';
+return esIngles
+? 'You can explore Héctor’s professional tools and projects in the "Portfolio" section, which includes LinkedIn, Notion, Figma, Trello, Slack, Calendly, and more.'
+: 'Podés explorar las herramientas y proyectos de Héctor en la sección "Portafolio", donde están reunidos LinkedIn, Notion, Figma, Trello, Slack, Calendly y muchas más.';
     }
 
-    // Herramientas
+// Educación
+if (/educacion|estudiar|cursos|duolingo|wikipedia|platzi|education|study|courses/.test(q)) {
+ultimoTema = 'educacion';
+return esIngles
+? 'In the "Education" section you will find 34 learning and knowledge links, including Duolingo, Wikipedia, Wikimedia projects, Platzi, Quizlet, Goodreads, and Google Sites.'
+: 'En la sección "Educación" vas a encontrar 34 enlaces de aprendizaje y conocimiento, incluyendo Duolingo, Wikipedia, proyectos Wikimedia, Platzi, Quizlet, Goodreads y Google Sites.';
+}
+      
+// Deportes
+if (/deporte|deportes|ejercicio|strava|garmin|fitbit|sports|fitness|workout/.test(q)) {
+ultimoTema = 'deportes';
+return esIngles
+? 'The "Sports" section gathers 16 fitness and activity profiles such as Strava, Garmin, Fitbit, Hevy, Runkeeper, MyFitnessPal, and Suunto.'
+: 'La sección "Deportes" reúne 16 perfiles de actividad física y entrenamiento como Strava, Garmin, Fitbit, Hevy, Runkeeper, MyFitnessPal y Suunto.';
+    }
+
+// Mapas
+if (/mapa|mapas|ubicaciones|google maps|openstreetmap|yelp|maps|locations/.test(q)) {
+ultimoTema = 'mapas';
+return esIngles
+? 'In the "Maps" section there are 11 location and travel platforms, including Google Maps, OpenStreetMap, Foursquare, Wikiloc, AllTrails, and Yelp.'
+: 'En la sección "Mapas" hay 11 plataformas de ubicación y rutas, incluyendo Google Maps, OpenStreetMap, Foursquare, Wikiloc, AllTrails y Yelp.';
+}
+      
+// Galería
+if (/galeria|fotos|arte|pinterest|behance|vsco|gallery|photos|art/.test(q)) {
+ultimoTema = 'galeria';
+return esIngles
+? 'Open the "Gallery" section to explore 13 visual and photography platforms like VSCO, Pinterest, Behance, Dribbble, DeviantArt, Flickr, and Pexels.'
+: 'Abrí la sección "Galería" para explorar 13 plataformas visuales y de fotografía como VSCO, Pinterest, Behance, Dribbble, DeviantArt, Flickr y Pexels.';
+    }
+
+ // Economía
+if (/economia|tiendas|pagos|paypal|amazon|shopify|mercado libre|economy|stores|payments|shop/.test(q)) {
+ultimoTema = 'economia';
+return esIngles
+? 'The "Economy" section includes 30 payment, wishlist, and store links such as PayPal, Amazon, Mercado Libre, Shopify, Gumroad, Ko-fi, and Airbnb.'
+: 'La sección "Economía" incluye 30 enlaces de pagos, listas de deseos y tiendas como PayPal, Amazon, Mercado Libre, Shopify, Gumroad, Ko-fi y Airbnb.';
+}
+      
+// Servidores
+if (/servidor|servidores|zuzubalandia|slack|unir|server|servers|join/.test(q)) {
+ultimoTema = 'servidores';
+return esIngles
+? 'In the "Servers" section you can join Héctor’s communities: Zuzubalandia on Discord, the XD channel on Instagram, and Space H on Slack.'
+: 'En la sección "Servidores" podés unirte a las comunidades de Héctor: Zuzubalandia en Discord, el canal XD en Instagram y Space H en Slack.';
+    }
+
+// Otros portales de enlaces (Linktree, Carrd, Beacons, etc.)
+if (/otros portales|linktree|carrd|beacons|bio|other link|link in bio/.test(q)) {
+ultimoTema = 'otros_portales';
+return esIngles
+? 'In the "Extra" section you will find Héctor’s other link-in-bio pages such as Linktree, Carrd, Beacons, Bio Sites, HeyLink.me, and Milkshake.'
+: 'En la sección "Extra" vas a encontrar los otros portales de enlaces de Héctor como Linktree, Carrd, Beacons, Bio Sites, HeyLink.me y Milkshake.';
+    }
+      
+    // 3️⃣ TERCERO: El bloque del buscador
+// Buscador (incluye buscar una aplicación específica)
+if (/buscar|buscador|enlace|link|encontrar|aplicacion|especifica|search|find|app/.test(q)) {
+ultimoTema = 'buscador';
+return esIngles
+? 'Use the yellow search bar next to the Billy AI button. Type the name of any app or website (like Instagram, Spotify, or Roblox) and tap the result to open it directly.'
+: 'Usá la barra amarilla de búsqueda que está junto al botón de Billy AI. Escribí el nombre de cualquier aplicación o sitio (como Instagram, Spotify o Roblox) y tocá el resultado para abrirlo directo.';
+}
+      
+// Herramientas
 if (/herramienta|funcion|disponible|tools|features/.test(q)) {
 ultimoTema = 'herramientas';
 return esIngles
@@ -4917,6 +5035,7 @@ return esIngles
 : 'TreeLinks cuenta con un buscador de enlaces en tiempo real, el asistente Billy AI, traductor Español/Inglés, reproductor musical con 25 pistas, reloj y clima en vivo, frase diaria, versículo diario y código QR para compartir.';
     }
 
+    // Traductor
     if (/idioma|ingles|espanol|language|english|spanish|traduc/.test(q)) {
       ultimoTema = 'idioma';
       return esIngles
@@ -4924,31 +5043,30 @@ return esIngles
         : 'Utilizá el botón con la bandera que está en la parte superior de TreeLinks para cambiar entre español e inglés.';
     }
 
-    // Música
-if (/musica|cancion|reproduc|pista|music|song|player|track/.test(q)) {
+// Música (incluye cuántas canciones tiene)
+if (/musica|cancion|canciones|reproduc|pista|pistas|music|song|songs|player|track|tracks/.test(q)) {
 ultimoTema = 'musica';
 return esIngles
-? 'Use the music controls near the top right of TreeLinks to play, pause, or switch between 25 instrumental tracks in an endless loop.'
-: 'Podés utilizar los controles musicales en la parte superior derecha de TreeLinks para reproducir, pausar o cambiar entre 25 pistas instrumentales en reproducción continua.';
-    }
-
-    // Secciones
+? 'The music player at the top right includes 25 instrumental tracks that play in an endless loop. Use the center button to play/pause and the side arrows to skip songs.'
+: 'El reproductor musical de la parte superior derecha incluye 25 pistas instrumentales en reproducción continua. Usá el botón central para reproducir/pausar y las flechas laterales para cambiar de canción.';
+}
+      
+// Secciones
 if (/seccion|pantalla|pagina|section|page/.test(q)) {
 ultimoTema = 'secciones';
 return esIngles
 ? 'Tap any of the 14 green buttons on the main screen to open its internal section, or use the search bar to find a specific link faster.'
 : 'Tocá cualquiera de los 14 botones verdes en la pantalla principal para abrir su sección interna, o usá el buscador para encontrar un enlace específico más rápido.';
     }
-
+      
 // Contacto
 if (/contacto|contactar|correo|telefono|whatsapp|redes sociales|contact|email|phone|social/.test(q)) {
 ultimoTema = 'contacto';
 return esIngles
 ? 'You can contact Héctor directly using the Phone (+503 7903-7911) or Email buttons above the main grid, or through his 7 priority social icons (Facebook, Instagram, WhatsApp, YouTube, TikTok, Discord, and Reddit).'
 : 'Podés contactar directamente con Héctor usando los botones de Teléfono (+503 7903-7911) o Correo que están arriba de la cuadrícula principal, o mediante sus 7 íconos sociales prioritarios (Facebook, Instagram, WhatsApp, YouTube, TikTok, Discord y Reddit).';
-    }
-
-    // Identidad de Billy
+}
+// Identidad de Billy
 if (/quien sos|quien eres|tu nombre|who are you|your name/.test(q)) {
 ultimoTema = 'identidad';
 return esIngles
@@ -4956,7 +5074,7 @@ return esIngles
 : 'Mi nombre es Billy. Soy el asistente virtual local de TreeLinks.';
     }
 
-    // Agradecimientos
+// Agradecimientos
 if (/gracias|thank you|thanks/.test(q)) {
 return esIngles
 ? 'You are welcome! I am here whenever you need help exploring TreeLinks.'
@@ -4988,7 +5106,7 @@ contacto: esIngles
 
       if (seguimientos[ultimoTema]) return seguimientos[ultimoTema];
     }
-
+      
     ultimoTema = '';
 
     return esIngles
@@ -5013,12 +5131,12 @@ historialBilly.push({ rol: 'billy', texto: respuesta });
 campo.value = '';
 campo.focus();
     }
-
-  campo.disabled = false;
+    
+campo.disabled = false;
 enviar.disabled = false;
 campo.placeholder = idioma() === 'en' ? 'Write your question...' : 'Escribí tu pregunta...';
     
-  if (aviso) {
+if (aviso) {
 aviso.textContent = idioma() === 'en'
 ? 'Local assistant · Conversations are not saved'
 : 'Asistente local · Las conversaciones no se guardan';
@@ -5032,7 +5150,7 @@ iniciarCarruselSugerencias();
 }
 });
 
-  function cerrarPanel() {
+function cerrarPanel() {
 panel.hidden = true;
 boton.setAttribute('aria-expanded', 'false');
 if (intervaloCarrusel) clearInterval(intervaloCarrusel);
@@ -5042,7 +5160,6 @@ cerrar.addEventListener('click', cerrarPanel);
   document.addEventListener('keydown', function(e) {
 if (e.key === 'Escape' && !panel.hidden) cerrarPanel();
 });
-    
 enviar.addEventListener('click', function() {
 procesarMensaje(campo.value);
 });
@@ -5067,8 +5184,7 @@ if (nuevoIdioma === 'es' || nuevoIdioma === 'en') {
 idiomaBilly = nuevoIdioma;
 }
 const esIngles = idiomaBilly === 'en';
-
-    document.querySelectorAll('#panel-billy-ai [data-es][data-en]').forEach(function(elemento) {
+document.querySelectorAll('#panel-billy-ai [data-es][data-en]').forEach(function(elemento) {
 elemento.textContent = elemento.getAttribute(esIngles ? 'data-en' : 'data-es');
 });
 
@@ -5078,13 +5194,11 @@ elemento.textContent = elemento.getAttribute(esIngles ? 'data-en' : 'data-es');
 aviso.textContent = esIngles
 ? 'Local assistant · Conversations are not saved'
 : 'Asistente local · Las conversaciones no se guardan';
-    }
-
-    campo.setAttribute('aria-label', esIngles ? 'Message to Billy AI' : 'Mensaje para Billy AI');
+}
+campo.setAttribute('aria-label', esIngles ? 'Message to Billy AI' : 'Mensaje para Billy AI');
 renderizarGrupoSugerencias(false);
 };
-
-  renderizarGrupoSugerencias(false);
+renderizarGrupoSugerencias(false);
 window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual : 'es');
 })();
 </script>
