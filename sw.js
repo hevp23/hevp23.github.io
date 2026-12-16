@@ -1,9 +1,11 @@
-const CACHE_NAME = 'treelinks-v4';
+const CACHE_NAME = 'treelinks-v5';
 // .PNG y .JPG
 const APP_SHELL = [
   new URL('./index.html', self.registration.scope).href,
   new URL('./manifest.json', self.registration.scope).href,
   new URL('./treelinks.jpg', self.registration.scope).href,
+  new URL('./robot-billy-ai.png', self.registration.scope).href,
+  new URL('./usuario-vos.png', self.registration.scope).href,
   new URL('./frase1.jpg', self.registration.scope).href,
   new URL('./frase2.jpg', self.registration.scope).href,
   new URL('./frase3.jpg', self.registration.scope).href,
