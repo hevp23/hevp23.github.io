@@ -1,8 +1,9 @@
-const CACHE_NAME = 'treelinks-v3';
+const CACHE_NAME = 'treelinks-v4';
 
 const APP_SHELL = [
   new URL('./index.html', self.registration.scope).href,
   new URL('./manifest.json', self.registration.scope).href,
+  new URL('./treelinks.jpg', self.registration.scope).href,
   new URL('./frase1.jpg', self.registration.scope).href,
   new URL('./frase2.jpg', self.registration.scope).href,
   new URL('./frase3.jpg', self.registration.scope).href,
