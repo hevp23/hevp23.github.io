@@ -4793,8 +4793,17 @@ document.addEventListener("DOMContentLoaded", function() {
       .trim();
   }
 
+  // Detector de idioma del mensaje (funciona aunque TreeLinks esté en español)
+  function detectarSiEsIngles(texto) {
+    if (idioma() === 'en') return true;
+    const q = normalizar(texto);
+    const escribioEnEspanol = /\b(hola|buenas|buenos|cuantos|cuantas|enlaces|como|que|donde|quien|ayuda|cambiar|idioma|espanol|ingles|traducir|buscador|herramientas|creo|creador|codigo|versiculo|biblia|biblico|frase|musica|cancion|canciones|reloj|clima|ubicacion|secciones|contacto|contactar|sin|internet|offline|guardan|gracias|por|favor|cual|para|sirve|funciona|puedo|anonimo|anonimos|portafolio|educacion|deportes|mapas|galeria|economia|servidores|portales|computadora|celular|llama|aplicacion)\b/.test(q);
+    const escribioEnIngles = !escribioEnEspanol && /\b(hello|hi|hey|good|morning|afternoon|evening|how|many|links|what|where|who|when|which|why|can|do|does|is|are|community|social|games|technology|search|find|help|change|language|english|spanish|translate|translator|creator|created|made|qr|code|share|verse|bible|daily|quote|image|music|song|songs|player|clock|time|weather|location|sections|most|contact|phone|email|offline|internet|save|saved|conversations|thanks|thank|your|name|tools|features|anonymous|portfolio|education|sports|maps|gallery|economy|servers|pages|pc|mobile|called|app)\b/.test(q);
+    return escribioEnIngles;
+  }
+
   function agregarMensaje(texto, tipo) {
-    const esIngles = idioma() === 'en';
+    const esIngles = detectarSiEsIngles(texto);
     const mensaje = document.createElement('div');
 
     mensaje.style.cssText =
@@ -4812,7 +4821,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (tipo === 'usuario') {
       encabezado.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;padding:3px 9px 3px 4px;border-radius:50px;background:#FF4200;border:2px solid #00FF16;color:#FFE000;font-size:12px;font-weight:bold;';
       encabezado.innerHTML =
-        '<img src="usuario-vos.png" alt="Vos" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1.5px solid #00FF16;">' +
+        '<img src="usuario-vos.png" alt="' + (esIngles ? 'You' : 'Vos') + '" style="width:20px;height:20px;border-radius:50%;object-fit:cover;border:1.5px solid #00FF16;">' +
         '<span data-es="Vos" data-en="You">' + (esIngles ? 'You' : 'Vos') + '</span>';
     } else {
       encabezado.style.cssText = 'display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;padding:3px 9px 3px 4px;border-radius:50px;background:#FF4200;border:2px solid #FFE000;color:#00FF16;font-size:12px;font-weight:bold;';
@@ -4850,6 +4859,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
   function responder(pregunta) {
     const q = normalizar(pregunta);
+    const esIngles = detectarSiEsIngles(pregunta);
 
     // Detector blindado de idioma (Español vs Inglés, incluso frases cortas)
     const escribioEnEspanol = /\b(hola|buenas|buenos|cuantos|cuantas|enlaces|como|que|donde|quien|ayuda|cambiar|idioma|espanol|ingles|traducir|buscador|herramientas|creo|creador|codigo|versiculo|biblia|biblico|frase|musica|cancion|canciones|reloj|clima|ubicacion|secciones|contacto|contactar|sin|internet|offline|guardan|gracias|por|favor|cual|para|sirve|funciona|puedo|anonimo|anonimos|portafolio|educacion|deportes|mapas|galeria|economia|servidores|portales|computadora|celular|llama|aplicacion)\b/.test(q);
