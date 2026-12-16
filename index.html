@@ -4861,11 +4861,6 @@ document.addEventListener("DOMContentLoaded", function() {
     const q = normalizar(pregunta);
     const esIngles = detectarSiEsIngles(pregunta);
 
-    // Detector blindado de idioma (Español vs Inglés, incluso frases cortas)
-    const escribioEnEspanol = /\b(hola|buenas|buenos|cuantos|cuantas|enlaces|como|que|donde|quien|ayuda|cambiar|idioma|espanol|ingles|traducir|buscador|herramientas|creo|creador|codigo|versiculo|biblia|biblico|frase|musica|cancion|canciones|reloj|clima|ubicacion|secciones|contacto|contactar|sin|internet|offline|guardan|gracias|por|favor|cual|para|sirve|funciona|puedo|anonimo|anonimos|portafolio|educacion|deportes|mapas|galeria|economia|servidores|portales|computadora|celular|llama|aplicacion)\b/.test(q);
-    const escribioEnIngles = !escribioEnEspanol && /\b(hello|hi|hey|good|morning|afternoon|evening|how|many|links|what|where|who|when|which|why|can|do|does|is|are|community|social|games|technology|search|find|help|change|language|english|spanish|translate|translator|creator|created|made|qr|code|share|verse|bible|daily|quote|image|music|song|songs|player|clock|time|weather|location|sections|most|contact|phone|email|offline|internet|save|saved|conversations|thanks|thank|your|name|tools|features|anonymous|portfolio|education|sports|maps|gallery|economy|servers|pages|pc|mobile|called|app)\b/.test(q);
-    const esIngles = idioma() === 'en' || escribioEnIngles;
-
     // Saludos
     if (/^(hola|hey|buenas|buenos dias|buenas tardes|buenas noches|hello|hi|good morning|good afternoon|good evening)/.test(q)) {
       ultimoTema = 'saludo';
