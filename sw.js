@@ -1,5 +1,5 @@
 const CACHE_NAME = 'treelinks-v4';
-
+// .PNG y .JPG
 const APP_SHELL = [
   new URL('./index.html', self.registration.scope).href,
   new URL('./manifest.json', self.registration.scope).href,
