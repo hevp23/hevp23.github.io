@@ -2181,6 +2181,14 @@ footer.rectangulo-frase {
   opacity: 1;
 }
 
+/* Mantener el borde amarillo #FFE000 sin el contorno blanco/negro al escribir */
+#mensaje-billy:focus,
+#mensaje-billy:focus-visible {
+  outline: none !important;
+  border: 2px solid #FFE000 !important;
+  box-shadow: none !important;
+}
+        
 #enviar-billy {
   width: 44px;
   height: 44px;
