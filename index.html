@@ -5261,7 +5261,7 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
 </script>
     
 <script>
-  // Función auxiliar para convertir números a emojis (por si se llama antes o después)
+  // Función auxiliar para convertir números a emojis
   function aEmojis(num) {
     if (typeof emojisNumericos === 'function') {
       return emojisNumericos(String(num));
@@ -5320,15 +5320,14 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           <span style="font-size: 11px; font-weight: bold; color: #FFE000;" data-es="Enlaces" data-en="Links">${esIngles ? 'Links' : 'Enlaces'}</span>
         `;
         
-        // Insertar justo después del título h2
         tituloEl.insertAdjacentElement('afterend', badge);
       }
     });
+
     // 3. Vigila el cuadro del versículo en Comunidad: agrega la versión y la Biblia 📖 a la cita
     const pantallaComunidad = document.getElementById('comunidad') || document.getElementById('pantalla-comunidad');
     if (pantallaComunidad) {
       const agregarBiblia = () => {
-        // Agrega la versión bíblica y 📖 al enlace de la cita (ej. "Romanos 14:3 (Reina Valera 1960) 📖")
         const citas = pantallaComunidad.querySelectorAll('a:not(.boton-interno)');
         citas.forEach(cita => {
           const txtCita = cita.textContent.trim();
@@ -5344,6 +5343,7 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
       const observador = new MutationObserver(agregarBiblia);
       observador.observe(pantallaComunidad, { childList: true, subtree: true, characterData: true });
     }
+  });
 </script>
 
 <script>
