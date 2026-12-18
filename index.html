@@ -3084,6 +3084,24 @@ img, a, div, button {
   -webkit-box-shadow: none !important;
   filter: none !important;
 }
+/* === AGRANDAR CONTADOR DE ENLACES SOLO EN PC Y LAPTOPS 💻 === */
+@media (min-width: 900px) and (pointer: fine) {
+  .fila-contacto > div:has(#contador-enlaces-total) {
+    padding: 10px 20px !important;
+    min-width: 135px !important;
+    border-radius: 10px !important;
+    border: 3px solid #00FF16 !important;
+    gap: 4px !important;
+  }
+
+  #contador-enlaces-total {
+    font-size: 27px !important;
+  }
+
+  .fila-contacto > div:has(#contador-enlaces-total) span[data-es] {
+    font-size: 12.5px !important;
+  }
+}
         
 </style>
 <style>
