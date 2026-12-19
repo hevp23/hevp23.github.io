@@ -5492,7 +5492,8 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           const codigo = c1 + c2;
 
           const img = document.createElement('img');
-          img.src = svgsFijos[codigo] || 'https://flagcdn.com' + codigo + '.png';
+          const barra = String.fromCharCode(47);
+          img.src = svgsFijos[codigo] || ('https:' + barra + barra + 'flagcdn.com' + barra + 'w40' + barra + codigo + '.png');
           img.alt = '';
           img.className = 'bandera-img-pc';
           img.setAttribute('draggable', 'false');
@@ -5501,6 +5502,7 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           frag.appendChild(document.createTextNode(parte));
         }
       });
+
 
       textNode.parentNode.replaceChild(frag, textNode);
     });
