@@ -3102,6 +3102,22 @@ img, a, div, button {
     font-size: 10.5px !important;
   }
 }
+/* === BANDERAS REALES EN PC Y LAPTOPS (WINDOWS) 🇪🇸 🇬🇧 🇸🇻 === */
+.bandera-img-pc {
+  display: inline-block !important;
+  height: 1.15em !important;
+  width: auto !important;
+  vertical-align: -0.18em !important;
+  border-radius: 2px !important;
+  pointer-events: none !important;
+}
+
+#btn-idioma .bandera-img-pc {
+  height: 24px !important;
+  width: auto !important;
+  vertical-align: middle !important;
+  border-radius: 3px !important;
+}
         
 </style>
 <style>
@@ -5442,6 +5458,64 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
   }
 })();
 </script>
+<script>
+(function() {
+  // Convierte cualquier emoji de bandera (ej. 🇪🇸, 🇬🇧, 🇸🇻) en imagen PNG de alta calidad en PC
+  const esWindows = /Windows/i.test(navigator.userAgent);
+  if (!esWindows) return;
+
+  function reemplazarBanderas(raiz) {
+    if (!raiz) return;
+    const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null);
+    const nodos = [];
+    let nodo;
+    while ((nodo = walker.nextNode())) {
+      if (/[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/.test(nodo.nodeValue)) {
+        nodos.push(nodo);
+      }
+    }
+
+    nodos.forEach(textNode => {
+      const frag = document.createDocumentFragment();
+      const partes = textNode.nodeValue.split(/([\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF])/g);
+
+      partes.forEach(parte => {
+        if (/^[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]$/.test(parte)) {
+          const c1 = String.fromCharCode(parte.codePointAt(0) - 0x1F1E6 + 97);
+          const c2 = String.fromCharCode(parte.codePointAt(2) - 0x1F1E6 + 97);
+          const codigo = c1 + c2;
+
+          const img = document.createElement('img');
+          img.src = `https://flagcdn.com{codigo}.png`;
+          img.alt = parte;
+          img.className = 'bandera-img-pc';
+          img.setAttribute('draggable', 'false');
+          frag.appendChild(img);
+        } else if (parte) {
+          frag.appendChild(document.createTextNode(parte));
+        }
+      });
+
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    reemplazarBanderas(document.body);
+
+    // Vigila cambios dinámicos (al tocar el botón traductor o al cargar la ubicación por IP)
+    new MutationObserver(mutaciones => {
+      mutaciones.forEach(m => {
+        m.addedNodes.forEach(n => {
+          if (n.nodeType === 1) reemplazarBanderas(n);
+          else if (n.nodeType === 3 && n.parentNode) reemplazarBanderas(n.parentNode);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+
 <!--Aquí termina SCRIPT 🏁-->
 
         <!--Pantallas Internas ✝️ 🌐 🖼 💬 🤖 🎮 🗺 👥️ 📚 ⚽️ 📶 💼 💰 ⭐️-->
