@@ -5492,7 +5492,7 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           const codigo = c1 + c2;
 
           const img = document.createElement('img');
-          img.src = svgsFijos[codigo] || `https://flagcdn.com{codigo}.png`;
+          img.src = svgsFijos[codigo] || 'https://flagcdn.com' + codigo + '.png';
           img.alt = '';
           img.className = 'bandera-img-pc';
           img.setAttribute('draggable', 'false');
