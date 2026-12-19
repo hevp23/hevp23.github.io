@@ -5463,11 +5463,14 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
   const esWindows = /Windows/i.test(navigator.userAgent);
   if (!esWindows) return;
 
-  // Banderas SVG integradas (funcionan incluso sin internet) + respaldo CDN
+  function crearSvgUrl(svgTexto) {
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgTexto);
+  }
+
   const svgsFijos = {
-    es: 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 60 40"><rect width="60" height="40" fill="%23AA151B"/><rect y="10" width="60" height="20" fill="%23F1BF00"/></svg>',
-    gb: 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 60 30"><rect width="60" height="30" fill="%23012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="%23FFF" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="%23FFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="%23C8102E" stroke-width="6"/></svg>',
-    sv: 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 60 36"><rect width="60" height="36" fill="%230F47AF"/><rect y="12" width="60" height="12" fill="%23FFF"/><circle cx="30" cy="18" r="3.5" fill="none" stroke="%23D4AF37" stroke-width="1.5"/></svg>'
+    es: crearSvgUrl('<svg xmlns="http://w3.org" viewBox="0 0 60 40"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>'),
+    gb: crearSvgUrl('<svg xmlns="http://w3.org" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#FFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>'),
+    sv: crearSvgUrl('<svg xmlns="http://w3.org" viewBox="0 0 60 36"><rect width="60" height="36" fill="#0F47AF"/><rect y="12" width="60" height="12" fill="#FFF"/><circle cx="30" cy="18" r="3.5" fill="none" stroke="#D4AF37" stroke-width="1.5"/></svg>')
   };
 
   function reemplazarBanderas(raiz) {
@@ -5490,11 +5493,11 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           const c1 = String.fromCharCode(parte.codePointAt(0) - 0x1F1E6 + 97);
           const c2 = String.fromCharCode(parte.codePointAt(2) - 0x1F1E6 + 97);
           const codigo = c1 + c2;
+          const barra = String.fromCharCode(47);
 
           const img = document.createElement('img');
-          const barra = String.fromCharCode(47);
           img.src = svgsFijos[codigo] || ('https:' + barra + barra + 'flagcdn.com' + barra + 'w40' + barra + codigo + '.png');
-          img.alt = '';
+          img.alt = codigo.toUpperCase();
           img.className = 'bandera-img-pc';
           img.setAttribute('draggable', 'false');
           frag.appendChild(img);
@@ -5502,7 +5505,6 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           frag.appendChild(document.createTextNode(parte));
         }
       });
-
 
       textNode.parentNode.replaceChild(frag, textNode);
     });
