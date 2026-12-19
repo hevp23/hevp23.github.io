@@ -5460,9 +5460,15 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
 </script>
 <script>
 (function() {
-  // Convierte cualquier emoji de bandera (ej. 🇪🇸, 🇬🇧, 🇸🇻) en imagen PNG de alta calidad en PC
   const esWindows = /Windows/i.test(navigator.userAgent);
   if (!esWindows) return;
+
+  // Banderas SVG integradas (funcionan incluso sin internet) + respaldo CDN
+  const svgsFijos = {
+    es: 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 60 40"><rect width="60" height="40" fill="%23AA151B"/><rect y="10" width="60" height="20" fill="%23F1BF00"/></svg>',
+    gb: 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 60 30"><rect width="60" height="30" fill="%23012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="%23FFF" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="%23FFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="%23C8102E" stroke-width="6"/></svg>',
+    sv: 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 60 36"><rect width="60" height="36" fill="%230F47AF"/><rect y="12" width="60" height="12" fill="%23FFF"/><circle cx="30" cy="18" r="3.5" fill="none" stroke="%23D4AF37" stroke-width="1.5"/></svg>'
+  };
 
   function reemplazarBanderas(raiz) {
     if (!raiz) return;
@@ -5486,8 +5492,8 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           const codigo = c1 + c2;
 
           const img = document.createElement('img');
-          img.src = `https://flagcdn.com{codigo}.png`;
-          img.alt = parte;
+          img.src = svgsFijos[codigo] || `https://flagcdn.com{codigo}.png`;
+          img.alt = '';
           img.className = 'bandera-img-pc';
           img.setAttribute('draggable', 'false');
           frag.appendChild(img);
@@ -5503,7 +5509,6 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
   document.addEventListener('DOMContentLoaded', () => {
     reemplazarBanderas(document.body);
 
-    // Vigila cambios dinámicos (al tocar el botón traductor o al cargar la ubicación por IP)
     new MutationObserver(mutaciones => {
       mutaciones.forEach(m => {
         m.addedNodes.forEach(n => {
