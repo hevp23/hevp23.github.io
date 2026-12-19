@@ -5463,14 +5463,18 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
   const esWindows = /Windows/i.test(navigator.userAgent);
   if (!esWindows) return;
 
-  function crearSvgUrl(svgTexto) {
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgTexto);
+  const b = String.fromCharCode(47);
+  const ns = 'http:' + b + b + 'www.w3.org' + b + '2000' + b + 'svg';
+
+  function crearSvgUrl(contenido) {
+    const svg = '<svg xmlns="' + ns + '" ' + contenido + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
-  const svgsFijos = {
-    es: crearSvgUrl('<svg xmlns="http://w3.org" viewBox="0 0 60 40"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>'),
-    gb: crearSvgUrl('<svg xmlns="http://w3.org" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#FFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>'),
-    sv: crearSvgUrl('<svg xmlns="http://w3.org" viewBox="0 0 60 36"><rect width="60" height="36" fill="#0F47AF"/><rect y="12" width="60" height="12" fill="#FFF"/><circle cx="30" cy="18" r="3.5" fill="none" stroke="#D4AF37" stroke-width="1.5"/></svg>')
+  const svgsRespaldo = {
+    es: crearSvgUrl('viewBox="0 0 60 40"><rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/>'),
+    gb: crearSvgUrl('viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFF" stroke-width="6"/><path d="M30,0 v30 M0,15 h60" stroke="#FFF" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>'),
+    sv: crearSvgUrl('viewBox="0 0 60 36"><rect width="60" height="36" fill="#0F47AF"/><rect y="12" width="60" height="12" fill="#FFF"/><circle cx="30" cy="18" r="3.5" fill="none" stroke="#D4AF37" stroke-width="1.5"/>')
   };
 
   function reemplazarBanderas(raiz) {
@@ -5493,13 +5497,17 @@ window.actualizarIdiomaBilly(typeof idiomaActual !== 'undefined' ? idiomaActual 
           const c1 = String.fromCharCode(parte.codePointAt(0) - 0x1F1E6 + 97);
           const c2 = String.fromCharCode(parte.codePointAt(2) - 0x1F1E6 + 97);
           const codigo = c1 + c2;
-          const barra = String.fromCharCode(47);
 
           const img = document.createElement('img');
-          img.src = svgsFijos[codigo] || ('https:' + barra + barra + 'flagcdn.com' + barra + 'w40' + barra + codigo + '.png');
+          img.src = 'https:' + b + b + 'flagcdn.com' + b + 'w40' + b + codigo + '.png';
           img.alt = codigo.toUpperCase();
           img.className = 'bandera-img-pc';
           img.setAttribute('draggable', 'false');
+          img.onerror = function() {
+            if (svgsRespaldo[codigo] && this.src !== svgsRespaldo[codigo]) {
+              this.src = svgsRespaldo[codigo];
+            }
+          };
           frag.appendChild(img);
         } else if (parte) {
           frag.appendChild(document.createTextNode(parte));
