@@ -4337,38 +4337,54 @@ function pintarClima() {
     </script>
 
 <script>
-function abrirPantalla(idPantalla) {
-    document.getElementById(idPantalla).style.display = 'block';
-  }
+  function abrirPantalla(idPantalla) {
+    const pantalla = document.getElementById(idPantalla);
+    if (pantalla) {
+      pantalla.scrollTop = 0;
+      pantalla.style.display = 'block';
+    }
+  }
 
-  function cerrarPantalla(idPantalla) {
-    document.getElementById(idPantalla).style.display = 'none';
-  }
+  function cerrarPantalla(idPantalla) {
+    const pantalla = document.getElementById(idPantalla);
+    if (pantalla) {
+      pantalla.style.display = 'none';
+    }
+  }
 
-  function traducirPantallasInternas() {
-    const elementos = document.querySelectorAll('.pantalla-interna [data-es][data-en]');
-    elementos.forEach(el => {
-      if (idiomaActual === 'es') {
-        el.innerText = el.getAttribute('data-es');
-      } else {
-        el.innerText = el.getAttribute('data-en');
-      }
-    });
-  }
-    // --- DETENER Y REINICIAR MÚSICA AL CERRAR O CAMBIAR DE PESTAÑA ---
-document.addEventListener('visibilitychange', function() {
-  if (document.hidden) {
-    var audio = document.getElementById('audio-fondo');
-    
-    if (audio && !audio.paused) {
-      audio.pause();
-      audio.currentTime = 0; // 🎵 Reinicia la canción al principio
-      estaReproduciendo = false;
-      actualizarControles(); // ✅ Actualiza los 3 botones automáticamente
-    }
-  }
-});
-    </script>
+  function traducirPantallasInternas() {
+    const elementos = document.querySelectorAll('.pantalla-interna [data-es][data-en]');
+    elementos.forEach(el => {
+      if (idiomaActual === 'es') {
+        el.innerText = el.getAttribute('data-es');
+      } else {
+        el.innerText = el.getAttribute('data-en');
+      }
+    });
+  }
+
+  // --- VOLVER AL INICIO AL REFRESCAR LA PÁGINA ---
+  window.addEventListener('pageshow', function() {
+    document.querySelectorAll('.pantalla-interna').forEach(p => {
+      p.style.display = 'none';
+    });
+    window.scrollTo(0, 0);
+  });
+
+  // --- DETENER Y REINICIAR MÚSICA AL CERRAR O CAMBIAR DE PESTAÑA ---
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+      var audio = document.getElementById('audio-fondo');
+      
+      if (audio && !audio.paused) {
+        audio.pause();
+        audio.currentTime = 0; // 🎵 Reinicia la canción al principio
+        estaReproduciendo = false;
+        actualizarControles(); // ✅ Actualiza los 3 botones automáticamente
+      }
+    }
+  });
+</script>
 
 <script>
     // --- DETENER Y REINICIAR MÚSICA AL CERRAR O CAMBIAR DE PESTAÑA ---
