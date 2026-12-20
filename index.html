@@ -4336,30 +4336,45 @@ function pintarClima() {
 <script>
   function abrirPantalla(idPantalla) {
     const pantalla = document.getElementById(idPantalla);
-    const inicio = document.getElementById('vista-inicio');
-    if (pantalla) {
-      if (inicio) inicio.style.display = 'none';
-      pantalla.style.display = 'block';
-      window.scrollTo(0, 0);
-    }
+    if (!pantalla) return;
+
+    Array.from(document.body.children).forEach(el => {
+      if (!el.classList.contains('pantalla-interna') && el.tagName !== 'SCRIPT' && el.tagName !== 'AUDIO' && el.id !== 'panel-billy-ai') {
+        el.dataset.displayPrevio = el.style.display || '';
+        el.style.display = 'none';
+      }
+    });
+
+    pantalla.style.display = 'block';
+    window.scrollTo(0, 0);
   }
 
   function cerrarPantalla(idPantalla) {
     const pantalla = document.getElementById(idPantalla);
-    const inicio = document.getElementById('vista-inicio');
-    if (pantalla) {
-      pantalla.style.display = 'none';
-    }
-    if (inicio) inicio.style.display = 'block';
+    if (pantalla) pantalla.style.display = 'none';
+
+    Array.from(document.body.children).forEach(el => {
+      if (el.dataset.displayPrevio !== undefined) {
+        el.style.display = el.dataset.displayPrevio;
+        delete el.dataset.displayPrevio;
+      }
+    });
+
     window.scrollTo(0, 0);
   }
 
   function volverAlInicioAlRefrescar() {
-    const inicio = document.getElementById('vista-inicio');
     document.querySelectorAll('.pantalla-interna').forEach(p => {
       p.style.display = 'none';
     });
-    if (inicio) inicio.style.display = 'block';
+
+    Array.from(document.body.children).forEach(el => {
+      if (el.dataset.displayPrevio !== undefined) {
+        el.style.display = el.dataset.displayPrevio;
+        delete el.dataset.displayPrevio;
+      }
+    });
+
     if (window.location.hash) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
     }
