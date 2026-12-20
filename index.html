@@ -763,13 +763,18 @@ picture {
 /* --- PANTALLAS INTERNAS --- */
 .pantalla-interna {
   display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
   position: relative;
   width: 100%;
   min-height: 100vh;
   background-color: #0070ff;
   z-index: 9999;
+  overflow-y: auto;
   padding: 20px;
   box-sizing: border-box;
+  overscroll-behavior: contain;
 }
 
 /* --- BOTÓN VOLVER --- */
@@ -4334,59 +4339,13 @@ function pintarClima() {
     </script>
 
 <script>
-  function abrirPantalla(idPantalla) {
-    const pantalla = document.getElementById(idPantalla);
-    if (!pantalla) return;
+function abrirPantalla(idPantalla) {
+    document.getElementById(idPantalla).style.display = 'block';
+  }
 
-    Array.from(document.body.children).forEach(el => {
-      if (!el.classList.contains('pantalla-interna') && el.tagName !== 'SCRIPT' && el.tagName !== 'AUDIO' && el.id !== 'panel-billy-ai') {
-        el.dataset.displayPrevio = el.style.display || '';
-        el.style.display = 'none';
-      }
-    });
-
-    pantalla.style.display = 'block';
-    window.scrollTo(0, 0);
-  }
-
-  function cerrarPantalla(idPantalla) {
-    const pantalla = document.getElementById(idPantalla);
-    if (pantalla) pantalla.style.display = 'none';
-
-    Array.from(document.body.children).forEach(el => {
-      if (el.dataset.displayPrevio !== undefined) {
-        el.style.display = el.dataset.displayPrevio;
-        delete el.dataset.displayPrevio;
-      }
-    });
-
-    window.scrollTo(0, 0);
-  }
-
-  function volverAlInicioAlRefrescar() {
-    document.querySelectorAll('.pantalla-interna').forEach(p => {
-      p.style.display = 'none';
-    });
-
-    Array.from(document.body.children).forEach(el => {
-      if (el.dataset.displayPrevio !== undefined) {
-        el.style.display = el.dataset.displayPrevio;
-        delete el.dataset.displayPrevio;
-      }
-    });
-
-    if (window.location.hash) {
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-    }
-    window.scrollTo(0, 0);
-  }
-
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-  }
-
-  window.addEventListener('DOMContentLoaded', volverAlInicioAlRefrescar);
-  window.addEventListener('pageshow', volverAlInicioAlRefrescar);
+  function cerrarPantalla(idPantalla) {
+    document.getElementById(idPantalla).style.display = 'none';
+  }
 
   function traducirPantallasInternas() {
     const elementos = document.querySelectorAll('.pantalla-interna [data-es][data-en]');
