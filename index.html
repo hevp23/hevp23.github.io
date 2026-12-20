@@ -4336,13 +4336,38 @@ function pintarClima() {
     </script>
 
 <script>
-  function abrirPantalla(idPantalla) {
-    document.getElementById(idPantalla).style.display = 'block';
-  }
+  function abrirPantalla(idPantalla) {
+    const pantalla = document.getElementById(idPantalla);
+    if (pantalla) {
+      pantalla.scrollTop = 0;
+      pantalla.style.display = 'block';
+    }
+  }
 
-  function cerrarPantalla(idPantalla) {
-    document.getElementById(idPantalla).style.display = 'none';
-  }
+  function cerrarPantalla(idPantalla) {
+    const pantalla = document.getElementById(idPantalla);
+    if (pantalla) {
+      pantalla.style.display = 'none';
+    }
+  }
+
+  function volverAlInicioAlRefrescar() {
+    document.querySelectorAll('.pantalla-interna').forEach(p => {
+      p.style.display = 'none';
+      p.scrollTop = 0;
+    });
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  window.addEventListener('DOMContentLoaded', volverAlInicioAlRefrescar);
+  window.addEventListener('pageshow', volverAlInicioAlRefrescar);
 
   function traducirPantallasInternas() {
     const elementos = document.querySelectorAll('.pantalla-interna [data-es][data-en]');
