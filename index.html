@@ -763,17 +763,15 @@ picture {
 /* --- PANTALLAS INTERNAS --- */
 .pantalla-interna {
   display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   background-color: #0070ff;
-  z-index: 9999;
-  overflow-y: auto;
   padding: 20px;
   box-sizing: border-box;
-  overscroll-behavior: contain;
+}
+
+body.pantalla-abierta > *:not(.pantalla-interna):not(script):not(audio) {
+  display: none !important;
 }
 
 /* --- BOTÓN VOLVER --- */
@@ -4340,19 +4338,19 @@ function pintarClima() {
 <script>
   function abrirPantalla(idPantalla) {
     const pantalla = document.getElementById(idPantalla);
-    if (pantalla) {
-      pantalla.scrollTop = 0;
-      pantalla.style.display = 'block';
-      document.body.style.overflow = 'hidden';
-    }
+    if (!pantalla) return;
+    document.body.classList.add('pantalla-abierta');
+    pantalla.style.display = 'block';
+    window.scrollTo(0, 0);
   }
 
   function cerrarPantalla(idPantalla) {
     const pantalla = document.getElementById(idPantalla);
     if (pantalla) {
       pantalla.style.display = 'none';
-      document.body.style.overflow = '';
     }
+    document.body.classList.remove('pantalla-abierta');
+    window.scrollTo(0, 0);
   }
 
   function traducirPantallasInternas() {
@@ -4371,7 +4369,7 @@ function pintarClima() {
     document.querySelectorAll('.pantalla-interna').forEach(p => {
       p.style.display = 'none';
     });
-    document.body.style.overflow = '';
+    document.body.classList.remove('pantalla-abierta');
     window.scrollTo(0, 0);
   });
 
