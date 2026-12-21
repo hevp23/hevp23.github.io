@@ -4336,9 +4336,12 @@ function pintarClima() {
     </script>
 
 <script>
+  let posicionScrollInicio = 0;
+
   function abrirPantalla(idPantalla) {
     const pantalla = document.getElementById(idPantalla);
     if (!pantalla) return;
+    posicionScrollInicio = window.scrollY;
     document.body.classList.add('pantalla-abierta');
     pantalla.style.display = 'block';
     window.scrollTo(0, 0);
@@ -4350,7 +4353,7 @@ function pintarClima() {
       pantalla.style.display = 'none';
     }
     document.body.classList.remove('pantalla-abierta');
-    window.scrollTo(0, 0);
+    window.scrollTo(0, posicionScrollInicio);
   }
 
   function traducirPantallasInternas() {
@@ -4370,6 +4373,7 @@ function pintarClima() {
       p.style.display = 'none';
     });
     document.body.classList.remove('pantalla-abierta');
+    posicionScrollInicio = 0;
     window.scrollTo(0, 0);
   });
 
