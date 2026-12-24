@@ -3120,17 +3120,17 @@ img, a, div, button {
   border-radius: 2px !important;
 }
         
-/* === PUNTO VERDE DE TREELINKS EN MÓVIL NORMAL 📱 === */
-@media (max-width: 899px) {
+/* === PUNTO VERDE EN MODO ESCRITORIO DE TELÉFONOS (VERTICAL) 📱🖥️ === */
+@media (min-width: 900px) and (pointer: coarse) and (max-aspect-ratio: 1/1) {
   .punto-verde::before {
-    top: calc(0.07em - 1px) !important;
+    top: 0.07em !important;
   }
 }
 
-/* === PUNTO VERDE EN MODO ESCRITORIO DE TELÉFONOS (VERTICAL Y HORIZONTAL) 📱🖥️ === */
-@media (min-width: 900px) and (pointer: coarse) {
+/* === PUNTO VERDE EN MODO ESCRITORIO DE TELÉFONOS (HORIZONTAL) 📱🖥️ === */
+@media (min-width: 900px) and (pointer: coarse) and (min-aspect-ratio: 1/1) {
   .punto-verde::before {
-    top: 0.14em !important;
+    top: 0.04em !important;
   }
 }
         
