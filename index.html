@@ -3120,6 +3120,13 @@ img, a, div, button {
   border-radius: 2px !important;
 }
         
+/* === SUBIR 1PX EL PUNTO VERDE DE TREELINKS SOLO EN TELÉFONOS 📱 === */
+@media (max-width: 899px) {
+  .punto-verde::before {
+    top: calc(0.07em - 1px) !important;
+  }
+}
+        
 </style>
 <style>
 /* 2. Regla limpia y libre de llaves abiertas para teléfono horizontal */
