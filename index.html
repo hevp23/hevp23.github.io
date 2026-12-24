@@ -3120,10 +3120,17 @@ img, a, div, button {
   border-radius: 2px !important;
 }
         
-/* === SUBIR 1PX EL PUNTO VERDE DE TREELINKS SOLO EN TELÉFONOS 📱 === */
+/* === PUNTO VERDE DE TREELINKS EN MÓVIL NORMAL 📱 === */
 @media (max-width: 899px) {
   .punto-verde::before {
     top: calc(0.07em - 1px) !important;
+  }
+}
+
+/* === PUNTO VERDE EN MODO ESCRITORIO DE TELÉFONOS (VERTICAL Y HORIZONTAL) 📱🖥️ === */
+@media (min-width: 900px) and (pointer: coarse) {
+  .punto-verde::before {
+    top: 0.14em !important;
   }
 }
         
