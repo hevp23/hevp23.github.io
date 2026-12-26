@@ -760,32 +760,38 @@ picture {
   vertical-align: middle !important;
 }
        
-/* --- PANTALLAS INTERNAS --- */
+/* --- PANTALLAS INTERNAS (INSTANTÁNEAS SIN RETRASO) --- */
 .pantalla-interna {
   display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
-  min-height: 100vh;
+  height: 100%;
   background-color: #0070ff;
   padding: 20px;
   box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  z-index: 2000;
 }
 
-body.pantalla-abierta > *:not(.pantalla-interna):not(script):not(audio) {
-  display: none !important;
+body.pantalla-abierta {
+  overflow: hidden !important;
 }
 
-/* --- BOTÓN VOLVER --- */
+/* --- BOTÓN VOLVER (RESPUESTA INMEDIATA AL TOQUE) --- */
 .boton-volver {
-  background-color: #ff4200; /* Naranja */
-  color: #ffe000; /* Amarillo */
-  border: 2px solid #00FF16 !important; /* 👈 Borde verde de 2px */
+  background-color: #ff4200;
+  color: #ffe000;
+  border: 2px solid #00FF16 !important;
   padding: 10px 20px;
-  border-radius: 50px; /* Forma de píldora */
+  border-radius: 50px;
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
   margin-bottom: 20px;
-  box-shadow: 0 4px 7px rgba(0,0,0,0.2);
+  touch-action: manipulation !important;
 }
 
 /* --- TÍTULO DE LA PANTALLA --- */
@@ -4352,44 +4358,33 @@ function pintarClima() {
 <script>
   let posicionScrollInicio = 0;
 
-  function abrirPantalla(idPantalla) {
-    const pantalla = document.getElementById(idPantalla);
-    if (!pantalla) return;
-    posicionScrollInicio = window.scrollY;
-    document.body.classList.add('pantalla-abierta');
-    pantalla.style.display = 'block';
-    window.scrollTo(0, 0);
-  }
+function abrirPantalla(idPantalla) {
+  const pantalla = document.getElementById(idPantalla);
+  if (!pantalla) return;
+  document.body.classList.add('pantalla-abierta');
+  pantalla.style.display = 'block';
+  pantalla.scrollTop = 0;
+}
 
-  function cerrarPantalla(idPantalla) {
-    const pantalla = document.getElementById(idPantalla);
-    if (pantalla) {
-      pantalla.style.display = 'none';
-    }
-    document.body.classList.remove('pantalla-abierta');
-    window.scrollTo(0, posicionScrollInicio);
+function cerrarPantalla(idPantalla) {
+  const pantalla = document.getElementById(idPantalla);
+  if (pantalla) {
+    pantalla.style.display = 'none';
   }
+  document.body.classList.remove('pantalla-abierta');
+}
 
-  function traducirPantallasInternas() {
-    const elementos = document.querySelectorAll('.pantalla-interna [data-es][data-en]');
-    elementos.forEach(el => {
-      if (idiomaActual === 'es') {
-        el.innerText = el.getAttribute('data-es');
-      } else {
-        el.innerText = el.getAttribute('data-en');
-      }
-    });
+// --- VOLVER AL INICIO AL REFRESCAR LA PÁGINA ---
+window.addEventListener('pageshow', function() {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
   }
-
-  // --- VOLVER AL INICIO AL REFRESCAR LA PÁGINA ---
-  window.addEventListener('pageshow', function() {
-    document.querySelectorAll('.pantalla-interna').forEach(p => {
-      p.style.display = 'none';
-    });
-    document.body.classList.remove('pantalla-abierta');
-    posicionScrollInicio = 0;
-    window.scrollTo(0, 0);
+  document.querySelectorAll('.pantalla-interna').forEach(p => {
+    p.style.display = 'none';
   });
+  document.body.classList.remove('pantalla-abierta');
+  window.scrollTo(0, 0);
+});
 
   // --- DETENER Y REINICIAR MÚSICA AL CERRAR O CAMBIAR DE PESTAÑA ---
   document.addEventListener('visibilitychange', function() {
