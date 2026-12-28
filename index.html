@@ -760,24 +760,30 @@ picture {
   vertical-align: middle !important;
 }
        
-/* --- PANTALLAS INTERNAS (INSTANTÁNEAS SIN RETRASO) --- */
+/* --- PANTALLAS INTERNAS (INSTANTÁNEAS SIN RETRASO Y SIN HUECO AL FINAL) --- */
 .pantalla-interna {
   display: none;
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
+  bottom: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh; /* Se adapta dinámicamente a la barra de navegación del celular */
   background-color: #0070ff;
-  padding: 20px;
+  padding: 20px 20px 60px 20px; /* Espacio extra abajo para que respiren los últimos botones */
   box-sizing: border-box;
   overflow-y: auto;
+  overscroll-behavior-y: contain; /* Bloquea el rebote que descubre la pantalla de inicio */
   -webkit-overflow-scrolling: touch;
   z-index: 2000;
 }
 
+html:has(body.pantalla-abierta),
 body.pantalla-abierta {
   overflow: hidden !important;
+  overscroll-behavior: none !important;
 }
 
 /* --- BOTÓN VOLVER (RESPUESTA INMEDIATA AL TOQUE) --- */
@@ -1868,7 +1874,7 @@ html {
     touch-action: pan-y !important; /* Permite deslizar hacia arriba/abajo */
 }
 
-body {
+body:not(.pantalla-abierta) {
     height: auto !important;
     min-height: 100vh !important;
     overflow-y: visible !important;
