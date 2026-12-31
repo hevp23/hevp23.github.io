@@ -4122,17 +4122,14 @@ function pintarClima() {
     const audio = document.getElementById('audio-fondo');
     const lblMusica = document.getElementById('lbl-musica-activo');
     if (lblMusica && audio) {
-      if (idiomaActual === 'es') {
-        lblMusica.textContent = audio.paused ? 'Reproducir' : 'Pausar';
-      } else {
-        lblMusica.textContent = audio.paused ? 'Play' : 'Pause';
-      }
-    }
+            if (idiomaActual === 'es') {
+        lblMusica.textContent = audio.paused ? 'Reproducir' : 'Pausar';
+      } else {
+        lblMusica.textContent = audio.paused ? 'Play' : 'Pause';
+      }
+    }
 
-    traducirPantallasInternas();
-
-    // 👇 ¡AGREGA ESTA LÍNEA AQUÍ! (antes de cerrar la función)
-        cargarVersiculo(idiomaActual);
+    cargarVersiculo(idiomaActual);
     actualizarFraseDiaria();
   }
 
